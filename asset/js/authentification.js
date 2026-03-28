@@ -10,6 +10,6 @@ fetch('http://localhost/back/api/auth.php', {
 
 
 /* pour sécurisuer une page html : 
-    <script src="js/auth.js"></script>
+    <script src="asset/js/auth.js"></script>
     après le body
 */
