@@ -1,4 +1,4 @@
-fetch('http://localhost/back/api/auth.php', {
+fetch(`${API_URL}/authentification.php`, {
     headers: { 'Authorization': token } // le token reçu au login
 })
 .then(res => res.json())
