@@ -4,31 +4,15 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Accueil</title>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 <body>
-	<!--* En-tête -->
-    <header>
-		<div class="container">
-                <div class="wrapper">
-                    <a href="index.html"><img src="" alt="Logo"></a>
-                    <nav>
-                        <ul>
-                            <li><a href="index.html">Accueil</a></li>
-                            <li><a href="recipe_list.php">Recettes</a></li>
-                            <li><a href="blog.php">Blog</a></li>
-                            <li><a href="login.php">Connexion</a></li>
-                            <li><a href="profile.php">Espace personnel</a></li>
-                            <li><a href="contact.php">Contact</a></li>
-                        </ul>
-                    </nav>
-                </div>
-            </div>
-	</header>
+	<?php
+	include 'header.html';
+	?>
 
 	<!--* Partie CTA - Dernières recettes ajoutées ou les recettes les plus populaires-->
     <section class="cta" id="cta">
-        <div class="container">
+        <div class="container-fluid">
             <div class="wrapper">
                 <h1>Dernières recettes ajoutées</h1>
 				<div class="recettes">
@@ -55,7 +39,7 @@
     </section>
 	<!--* Partie Blog - derniers articles de blog ajoutés-->
     <section class="blog" id="blog">
-        <div class="container">
+        <div class="container-fluid">
             <div class="wrapper">
                 <h1>Nos articles récents</h1>
 				<div class="recettes">
@@ -82,7 +66,7 @@
     </section>
 	<!--* Section informative (explications sur l'application) -->
 	<section class="about" id="about">
-		<div class="container">
+		<div class="container-fluid">
 			<div class="wrapper">
 				<h1>À propos de notre application</h1>
 				<p>Notre application a été créée pour aider les utilisateurs à trouver des recettes saines et équilibrées, tout en leur fournissant des informations nutritionnelles détaillées. Nous croyons que manger sainement ne doit pas être compliqué, et notre objectif est de rendre la recherche de recettes nutritives aussi facile que possible.</p>
@@ -92,27 +76,9 @@
 		</div>
 	</section>
 	<!--* Pied de page -->
-	<footer>
-		<h3>Navigation principale</h3>
-		<nav>
-			<ul>
-				<li><a href="index.html">Accueil</a></li>
-				<li><a href="recipe_list.php">Recettes</a></li>
-				<li><a href="blog.php">Blog</a></li>
-				<li><a href="login.php">Connexion</a></li>
-				<li><a href="profile.php">Espace personnel</a></li>
-				<li><a href="contact.php">Contact</a></li>
-			</ul>
-		</nav>
-		<h3>Navigation secondaire</h3>
-		<nav>
-			<ul>
-				<li><a href="legal.php">Mentions légales</a></li>
-				<li><a href="privacy.php">Politique de confifentialité</a></li>
-				<li><a href="terms.php">CGU</a></li>
-			</ul>
-		</nav>
-	</footer>
+	<?php
+	include 'footer.html';
+	?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
