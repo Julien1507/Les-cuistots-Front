@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <title>Test Login</title>
 </head>
+<?php
+include 'header.html';
+?>
 <body>
     <h1>Test Login</h1>
 
@@ -12,7 +15,10 @@
     <button onclick="login()">Se connecter</button>
 
     <p id="resultat"></p>
-    <script src="../asset/js/config.js"></script>
+    
+    <?php
+    include 'footer.html';
+    ?>
 
     <script src="../asset/js/config.js"></script>
     <script src="../asset/js/login.js"></script>
