@@ -2,7 +2,7 @@ async function login() {
     const email = document.getElementById('email').value;
     const mdp = document.getElementById('mdp').value;
 
-    const response = await fetch('http://localhost/LBD/LesCuistots/Lescuistots-Backend/api/login.php', {
+    const response = await fetch(`${API_URL}/login.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, mdp })
