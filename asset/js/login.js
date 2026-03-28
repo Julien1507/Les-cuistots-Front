@@ -11,8 +11,8 @@ async function login() {
     const data = await response.json();
 
     if (data.success) {
-        document.getElementById('resultat').innerText = 'Connecté ! Token : ' + data.token;
-    } else {
+        localStorage.setItem('token', data.token); // stocke le token
+        window.location.href = 'index.php'; // redirige
         document.getElementById('resultat').innerText = 'Erreur : ' + data.message;
     }
 }
