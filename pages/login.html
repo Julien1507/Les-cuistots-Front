@@ -1,10 +1,18 @@
-<form action="login.php" method="post">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Login</title>
+</head>
+<body>
+    <h1>Test Login</h1>
 
-<label for="email">Mail: </label>
-<input type="text" name="email" autofocus required><br>
+    <input type="email" id="email" placeholder="Email"><br>
+    <input type="password" id="mdp" placeholder="Mot de passe"><br>
+    <button onclick="login()">Se connecter</button>
 
-<label for="mdp">Mot de passe: </label>
-<input type="password" name="mdp" required><br>
+    <p id="resultat"></p>
 
-<input type="submit" > 
-</form>
+    <script src="../js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+fetch('http://localhost/back/api/auth.php', {
+    headers: { 'Authorization': token } // le token reçu au login
+})
+.then(res => res.json())
+.then(data => {
+    if (!data.success) {
+        window.location.href = 'login.html'; // redirige si pas connecté
+    }
+});
+
+
+/* pour sécurisuer une page html : 
+    <script src="js/auth.js"></script>
+    après le body
+*/
