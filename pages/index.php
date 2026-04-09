@@ -6,34 +6,61 @@
 	<title>Accueil</title>
 </head>
 <body>
-	<?php
-	include 'header.html';
-	?>
+	<section>
+		<?php
+		include 'header.html';
+		?>
+	</section>
 
-	<!--* Partie CTA - Dernières recettes ajoutées ou les recettes les plus populaires-->
+	<!--* Partie Hero -->
+	<section class="hero" id="hero">
+		<div class="container-fluid">
+			<div class="wrapper">
+				<h1>Bienvenue sur Les Cuistots</h1>
+				<p>Découvrez des recettes saines et délicieuses pour tous les goûts et tous les régimes alimentaires. Que vous soyez végétarien, végan, ou que vous suiviez un régime spécifique, nous avons des recettes adaptées à vos besoins. Explorez notre collection de recettes nutritives et commencez à cuisiner dès aujourd'hui !</p>
+				<a href="#cta" class="btn">Voir les recettes</a>
+			</div>
+		</div>
+	</section>
+	<!--* Partie Dernières recettes ajoutées ou les recettes les plus populaires-->
     <section class="cta" id="cta">
         <div class="container-fluid">
             <div class="wrapper">
-                <h1>Dernières recettes ajoutées</h1>
+                <a href="recettes.php"><h1>Dernières recettes ajoutées</h1></a>
 				<div class="recettes">
-					<div class="recette">
-						<img src="" alt="Image de la recette">
-						<h2>Nom de la recette</h2>
-						<p>Description de la recette</p>
-						<p>Nutriscore :</p>
-					</div>
-					<div class="recette">
-						<img src="" alt="Image de la recette">
-						<h2>Nom de la recette</h2>
-						<p>Description de la recette</p>
-						<p>Nutriscore :</p>
-					</div>
-					<div class="recette">
-						<img src="" alt="Image de la recette">
-						<h2>Nom de la recette</h2>
-						<p>Description de la recette</p>
-						<p>Nutriscore :</p>
-					</div>
+					<a href="">
+						<div class="recette">
+							<img src="" alt="Image de la recette">
+							<h2>Nom de la recette</h2>
+							<p>Description de la recette</p>
+							<p>Nutriscore :</p>
+						</div>
+					</a>
+					<a href="">
+						<div class="recette">
+							<img src="" alt="Image de la recette">
+							<h2>Nom de la recette</h2>
+							<p>Description de la recette</p>
+							<p>Nutriscore :</p>
+						</div>
+					</a>
+					<a href="">
+						<div class="recette">
+							<img src="" alt="Image de la recette">
+							<h2>Nom de la recette</h2>
+							<p>Description de la recette</p>
+							<p>Nutriscore :</p>
+						</div>
+					</a>
+					<a href="">
+						<div class="recette">
+							<img src="" alt="Image de la recette">
+							<h2>Nom de la recette</h2>
+							<p>Description de la recette</p>
+							<p>Nutriscore :</p>
+						</div>
+					</a>
+				</div>
             </div>
         </div>
     </section>
@@ -41,28 +68,39 @@
     <section class="blog" id="blog">
         <div class="container-fluid">
             <div class="wrapper">
-                <h1>Nos articles récents</h1>
+                <a href="blog_list.php"><h1>Nos articles récents</h1></a>
 				<div class="recettes">
-					<div class="recette">
-						<img src="" alt="Image de la recette">
-						<h2>Nom de la recette</h2>
-						<p>Description de la recette</p>
-						<p>Nutriscore :</p>
-					</div>
-					<div class="recette">
-						<img src="" alt="Image de la recette">
-						<h2>Nom de la recette</h2>
-						<p>Description de la recette</p>
-						<p>Nutriscore :</p>
-					</div>
-					<div class="recette">
-						<img src="" alt="Image de la recette">
-						<h2>Nom de la recette</h2>
-						<p>Description de la recette</p>
-						<p>Nutriscore :</p>
-					</div>
-            </div>
-        </div>
+					<a href="">
+						<div class="recette">
+							<img src="" alt="Image de l'article">
+							<h2>Titre de l'article</h2>
+							<p>Résumé de l'article</p>
+						</div>
+					</a>
+					<a href="">
+						<div class="recette">
+							<img src="" alt="Image de l'article">
+							<h2>Titre de l'article</h2>
+							<p>Résumé de l'article</p>
+						</div>
+					</a>
+					<a href="">
+						<div class="recette">
+							<img src="" alt="Image de l'article">
+							<h2>Titre de l'article</h2>
+							<p>Résumé de l'article</p>
+						</div>
+					</a>
+					<a href="">
+						<div class="recette">
+							<img src="" alt="Image de l'article">
+							<h2>Titre de l'article</h2>
+							<p>Résumé de l'article</p>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
     </section>
 	<!--* Section informative (explications sur l'application) -->
 	<section class="about" id="about">
@@ -76,9 +114,11 @@
 		</div>
 	</section>
 	<!--* Pied de page -->
-	<?php
-	include 'footer.html';
-	?>
+	<section>
+		<?php
+		include 'footer.html';
+		?>
+	</section>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>

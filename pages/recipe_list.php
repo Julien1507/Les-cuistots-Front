@@ -6,9 +6,11 @@
     <title>Rechercher un recette</title>
 </head>
 <body>
-    <?php
-    include 'header.html';
-    ?>
+    <section>
+        <?php
+        include 'header.html';
+        ?>
+    </section>
     <!--* Barre de recherche -->
     <section class="searchbar" id="searchbar">
         <div class="container-fluid">
@@ -63,8 +65,10 @@
             </div>
         </div>
     </section>
-    <?php
-    include 'footer.html';
-    ?>
+    <section>
+        <?php
+        include 'footer.html';
+        ?>
+    </section>
 </body>
 </html>

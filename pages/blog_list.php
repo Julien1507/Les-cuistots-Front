@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <title>Test Login</title>
 </head>
-<?php
-include 'header.html';
-?>
 <body>
+    <section>
+        <?php
+        include 'header.html';
+        ?>
+    </section>
     <section class="blog" id="blog">
         <div class="container-fluid">
             <div class="wrapper">
@@ -50,9 +52,11 @@ include 'header.html';
             </div>
         </div>
     </section>
-
-<?php
-include 'footer.html';
-?>
+    <!-- TODO: ajouter une pagination -->
+    <section>
+        <?php
+        include 'footer.html';
+        ?>
+    </section>
 </body>
 </html>

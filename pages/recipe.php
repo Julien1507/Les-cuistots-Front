@@ -6,9 +6,11 @@
 	<title>Fiche individuelle de recette</title>
 </head>
 <body>
-    <?php
-    include 'header.html';
-    ?>
+    <section>
+        <?php
+        include 'header.html';
+        ?>
+    </section>
     <!--* Fiche individuelle de recette -->
     <section class="recipe" id="recipe">
         <div class="container-fluid">
@@ -30,7 +32,9 @@
             </div>
         </div>
     </section>
-    <?php
-    include 'footer.html';
-    ?>
+    <section>
+        <?php
+        include 'footer.html';
+        ?>
+    </section>
     <script src="../asset/js/script.js"></script>
