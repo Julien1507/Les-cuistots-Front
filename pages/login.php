@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Test Login</title>
+    <title>Se connecter</title>
 </head>
 
 <body>
@@ -11,13 +11,28 @@
         include 'header.html';
         ?>
     </section>
-    <h1>Test Login</h1>
+    <!-- Formulaire de connexion -->
+    <section>
+        <h1>Me connecter</h1>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email :</label>
+            <div class="input-group">
+                <span class="input-group-text" id="basic-addon1">@</span>
+                <input type="email" name="email" id="email" placeholder="Email" class="form-control">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="mdp" class="form-label">Mot de passe :</label>
+            <div class="input-group">
+                <input type="password" name="mdp" id="mdp" placeholder="Mot de passe" class="form-control">
+            </div>
+            <span class="form-text">Texte d'aide</span>
+        </div>
+        <button type="submit" class="btn btn-primary" onclick="login()">Me connecter</button>
 
-    <input type="email" id="email" placeholder="Email"><br>
-    <input type="password" id="mdp" placeholder="Mot de passe"><br>
-    <button onclick="login()">Se connecter</button>
+        <p id="resultat"></p>
+    </section>
 
-    <p id="resultat"></p>
     
     <section>
         <?php
