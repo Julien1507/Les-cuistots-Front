@@ -32,6 +32,34 @@
             </div>
         </div>
     </section>
+    <!-- Liens vers d'autres recettes -->
+    <section>
+        <div class="container-fluid">
+            <div class="wrapper">
+                <h2>Ces recettes pourraient également vous intéresser</h2>
+                <div class="recettes">
+                    <a href="">
+                        <div class="recette">
+                            <img src="" alt="Image de la recette">
+                            <h3>Nom de la recette similaire 1</h3>
+                        </div>
+                    </a>
+                    <a href="">
+                        <div class="recette">
+                            <img src="" alt="Image de la recette">
+                            <h3>Nom de la recette similaire 2</h3>
+                        </div>
+                    </a>
+                    <a href="">
+                        <div class="recette">
+                            <img src="" alt="Image de la recette">
+                            <h3>Nom de la recette similaire 3</h3>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
     <section>
         <?php
         include 'footer.html';
