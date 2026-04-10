@@ -38,7 +38,6 @@
     <?php
     include 'footer.html';
     ?>
-
     <script src="../asset/js/config.js"></script>
     <script src="../asset/js/login.js"></script>
 </body>
