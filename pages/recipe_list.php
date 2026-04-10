@@ -1,15 +1,7 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rechercher un recette</title>
-</head>
-<body>
-    <?php
-    $page_title = "Rechercher une recette";
-    include 'header.php';
-    ?>
+<?php
+$page_title = "Rechercher une recette";
+include 'header.php';
+?>
     <main>
         <!--* Barre de recherche -->
         <section class="searchbar" id="searchbar">
@@ -67,8 +59,8 @@
         </section>
     </main>
 
-    <?php
-    include 'footer.html';
-    ?>
+<?php
+include 'footer.html';
+?>
 </body>
 </html>

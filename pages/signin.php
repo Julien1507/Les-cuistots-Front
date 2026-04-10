@@ -1,15 +1,7 @@
-<!doctype html>
-<html lang="fr">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>S'inscrire</title>
-</head>
-<body>
-    <?php
-    $page_title = "Créer un compte";
-    include 'header.php';
-    ?>
+<?php
+$page_title = "Créer un compte";
+include 'header.php';
+?>
     <main>
         <!--* Formulaire d'inscription -->
         <section class="signin" id="signin">
@@ -28,7 +20,8 @@
             </div>
         </section>
     </main>
-    <?php
-    include 'footer.html';
-    ?>
+<?php
+include 'footer.html';
+?>
 </body>
+</html>

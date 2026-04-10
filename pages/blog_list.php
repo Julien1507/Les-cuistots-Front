@@ -1,14 +1,7 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Test Login</title>
-</head>
-<body>
-    <?php
-    $page_title = "Blog";
-    include 'header.php';
-    ?>
+<?php
+$page_title = "Blog";
+include 'header.php';
+?>
     <main>
         <section class="blog" id="blog">
             <div class="container-fluid">
@@ -54,8 +47,8 @@
         </section>
     </main>
     <!-- TODO: ajouter une pagination -->
-    <?php
-    include 'footer.html';
-    ?>
+<?php
+include 'footer.html';
+?>
 </body>
 </html>

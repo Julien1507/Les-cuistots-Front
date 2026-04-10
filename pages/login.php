@@ -1,15 +1,7 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Me connecter</title>
-</head>
-
-<body>
-    <?php
-    $page_title = "Me connecter";
-    include 'header.php';
-    ?>
+<?php
+$page_title = "Me connecter";
+include 'header.php';
+?>
     <main>
         <!-- Formulaire de connexion -->
         <section class="container">
@@ -35,10 +27,10 @@
     </main>
 
 
-    <?php
-    include 'footer.html';
-    ?>
-    <script src="../asset/js/config.js"></script>
-    <script src="../asset/js/login.js"></script>
+<?php
+include 'footer.html';
+?>
+<script src="../asset/js/config.js"></script>
+<script src="../asset/js/login.js"></script>
 </body>
 </html>
