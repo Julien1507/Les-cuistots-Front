@@ -6,16 +6,16 @@
 	<title>Article de blog</title>
 </head>
 <body>
-    <section>
-        <?php
-        include 'header.html';
-        ?>
-    </section>
+    <?php
+    $page_title = "Article de blog";
+    include 'header.php';
+    ?>
+    <main>
+        Le contenu va ici
+    </main>
 
-    <section>
-        <?php
-        include 'header.html';
-        ?>
-    </section>
+    <?php
+    include 'footer.html';
+    ?>
 </body>
 

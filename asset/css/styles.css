@@ -3,3 +3,32 @@
     --couleur-secondaire: #7C3626;
     --couleur-police: #ffe7df;
 }
+
+/* --- COMPORTEMENT MOBILE (par défaut) --- */
+/* La navbar reste dans le flux, elle poussera le contenu naturellement */
+.nav-custom {
+    position: relative; 
+    width: 100%;
+}
+
+/* --- COMPORTEMENT DESKTOP (Ecrans larges) --- */
+/* On fixe la navbar uniquement au-dessus de 576px (Breakpoint 'sm' de votre navbar) */
+@media (min-width: 576px) {
+    .nav-custom {
+        position: fixed !important;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 1030;
+    }
+
+    /* On ajoute le décalage sur le main uniquement sur desktop */
+    header + main section:first-of-type {
+        padding-top: 70px; /* Ajustez selon la hauteur de votre navbar */
+    }
+}
+
+/* --- OPTIONNEL : Animation fluide pour le menu qui pousse --- */
+.navbar-collapse {
+    transition: all 0.3s ease-in-out;
+}
