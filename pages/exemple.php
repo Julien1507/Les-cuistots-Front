@@ -5,8 +5,8 @@ include 'header.php';
 ?>
 
 	<main>
-        <!--* Nom de la section -->
-		<section class="hero" id="hero">
+        <!--* Nomdelasection -->
+		<section class="" id="">
 			<div class="container-fluid">
 				<div class="wrapper">
 					Le contenu va ici
