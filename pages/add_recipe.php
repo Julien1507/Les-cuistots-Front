@@ -1,6 +1,19 @@
 <?php
+session_start();
 $page_title = "Ajouter une recette";
+require 'C:/wamp64/www/Lescuistots-Backend/db.php';
 include 'header.php';
+// Récupérer la liste des types de cuisines pour le select
+$query = "SELECT id_cuisine, nom_cuisine FROM cuisine ORDER BY nom_cuisine";
+$stmt = $pdo->prepare($query);
+$stmt->execute();
+$cuisines = $stmt->fetchAll(PDO::FETCH_ASSOC);
+// Récupérer la liste des catégories pour le select
+$query = "SELECT id_categorie, nom_categorie FROM categorie_recette ORDER BY nom_categorie";
+$stmt = $pdo->prepare($query);
+$stmt->execute();
+$categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 
 <main>
@@ -8,8 +21,7 @@ include 'header.php';
         <div class="container-fluid">
             <div class="wrapper">
                 <h1>Ajouter une recette</h1>
-                <form action="" method="POST" enctype="multipart/form-data">
-
+                <form action="http://cuistots-backend/api/add_recipe.php" method="POST" enctype="multipart/form-data">
                     <!-- Image -->
                     <div class="mb-3">
                         <label for="image" class="form-label">Image de la recette</label>
@@ -28,6 +40,12 @@ include 'header.php';
                         <select class="form-control" id="id_cuisine" name="id_cuisine" required>
                             <option value="">-- Choisir --</option>
                             <!-- À remplir dynamiquement depuis la BDD -->
+                            <?php foreach ($cuisines as $cuisine): ?>
+                                <option value="<?php echo $cuisine['id_cuisine']; ?>">
+                                    <?php echo htmlspecialchars($cuisine['nom_cuisine']); ?>
+                                </option>
+                            <?php endforeach; ?>
+
                         </select>
                     </div>
 
@@ -37,6 +55,11 @@ include 'header.php';
                         <select class="form-control" id="id_categorie" name="id_categorie" required>
                             <option value="">-- Choisir --</option>
                             <!-- À remplir dynamiquement depuis la BDD -->
+                            <?php foreach ($categories as $categorie): ?>
+                                <option value="<?php echo $categorie['id_categorie']; ?>">
+                                    <?php echo htmlspecialchars($categorie['nom_categorie']); ?>
+                                </option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
 
