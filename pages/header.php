@@ -25,6 +25,7 @@
                         <li class="nav-item"><a href="logout.php" class="nav-link">Déconnexion</a></li>
                         <li class="nav-item"><a href="profile.php" class="nav-link">Profil</a></li>
                         <li class="nav-item"><a href="contact.php" class="nav-link">Contact</a></li>
+                        <li class="nav-item"><a href="back-office.php" class="nav-link">Admin</a></li>
                     </ul>
                 </div>
             </div>
