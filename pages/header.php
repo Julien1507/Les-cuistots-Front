@@ -23,7 +23,7 @@
                         <li class="nav-item"><a href="blog_list.php" class="nav-link">Blog</a></li>
                         <li class="nav-item"><a href="signin.php" class="nav-link">Inscription</a></li>
                         <li class="nav-item"><a href="login.php" class="nav-link">Connexion</a></li>
-                        <li class="nav-item"><a href="logout.php" class="nav-link">Déconnexion</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link" onclick="logout()">Déconnexion</a></li>
                         <li class="nav-item"><a href="profile.php" class="nav-link">Profil</a></li>
                         <li class="nav-item"><a href="contact.php" class="nav-link">Contact</a></li>
                         <li class="nav-item"><a href="back-office.php" class="nav-link">Admin</a></li>
