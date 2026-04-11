@@ -1,7 +1,7 @@
 <?php
 session_start();
 $page_title = "Ajouter une recette";
-require '../../Lescuistots-Backend/db.php';
+require 'C:/wamp64/www/Lescuistots-Backend/db.php';
 include 'header.php';
 // Récupérer la liste des types de cuisines pour le select
 $query = "SELECT id_cuisine, nom_cuisine FROM cuisine ORDER BY nom_cuisine";
@@ -21,8 +21,7 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="container-fluid">
             <div class="wrapper">
                 <h1>Ajouter une recette</h1>
-                <form action="../api/add_recipe.php" method="POST" enctype="multipart/form-data">
-
+                <form action="http://cuistots-backend/api/add_recipe.php" method="POST" enctype="multipart/form-data">
                     <!-- Image -->
                     <div class="mb-3">
                         <label for="image" class="form-label">Image de la recette</label>
