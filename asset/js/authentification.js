@@ -1,3 +1,6 @@
+
+const token = localStorage.getItem('token');
+
 fetch(`${API_URL}/authentification.php`, {
     headers: { 'Authorization': token } // le token reçu au login
 })
