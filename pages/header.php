@@ -33,3 +33,5 @@
             </div>
         </nav>
     </header>
+<script src="../asset/js/config.js"></script>
+<script src="../asset/js/logout.js"></script>

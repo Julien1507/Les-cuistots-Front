@@ -95,7 +95,6 @@ include 'header.php';
 <?php include 'footer.html'; ?>
 <script src="../asset/js/config.js"></script>
 <script src="../asset/js/add_recipe.js"></script>
-<script src="../asset/js/config.js"></script>
 <script src="../asset/js/authentification.js"></script>
 </body>
 </html>
