@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	}
 
 	const recipeId = Number(favoriteButton.dataset.recipeId || 0);
-	const authToken = localStorage.getItem("authToken");
+	const authToken = localStorage.getItem("token") || localStorage.getItem("authToken");
 	const favoritesApiUrl = "/Lescuistots-Backend/api/favorites.php";
 
 	let favoriteState = false;
