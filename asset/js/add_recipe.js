@@ -1,3 +1,61 @@
+const form = document.querySelector('form');
+const token = localStorage.getItem('token');
+
+if (!token) {
+    window.location.href = 'login.php';
+} else {
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        try {
+            const formData = new FormData(form);
+            const response = await fetch(`${API_URL}/add_recipe.php`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                },
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                alert(data.message || 'Erreur lors de la création de la recette.');
+                return;
+            }
+
+            window.location.href = data.redirect_url || `recipe.php?id=${data.id_recette}`;
+        } catch (error) {
+            alert('Erreur réseau. Réessayez.');
+        }
+    });
+}
+// Remplir le select cuisine
+fetch(`${API_URL}/get_cuisines.php`)
+    .then(res => res.json())
+    .then(cuisines => {
+        const select = document.getElementById('id_cuisine');
+        cuisines.forEach(cuisine => {
+            const option = document.createElement('option');
+            option.value = cuisine.id_cuisine;
+            option.textContent = cuisine.nom_cuisine;
+            select.appendChild(option);
+        });
+    });
+
+// Remplir le select catégorie
+fetch(`${API_URL}/get_categories.php`)
+    .then(res => res.json())
+    .then(categories => {
+        const select = document.getElementById('id_categorie');
+        categories.forEach(categorie => {
+            const option = document.createElement('option');
+            option.value = categorie.id_categorie;
+            option.textContent = categorie.nom_categorie;
+            select.appendChild(option);
+        });
+    });
+
 // Gestion des ingrédients
 document.getElementById('addIngredient').addEventListener('click', function () {
     const container = document.getElementById('ingredients-container');

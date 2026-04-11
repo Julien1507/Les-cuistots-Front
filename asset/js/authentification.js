@@ -2,7 +2,7 @@
 const token = localStorage.getItem('token');
 
 fetch(`${API_URL}/authentification.php`, {
-    headers: { 'Authorization': token } // le token reçu au login
+    headers: { 'Authorization': `Bearer ${token}` } // le token reçu au login
 })
 .then(res => res.json())
 .then(data => {
