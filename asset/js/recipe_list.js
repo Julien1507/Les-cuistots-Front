@@ -38,8 +38,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const id = Number(recipe.id_recette || 0);
         const title = escapeHtml(recipe.titre || 'Recette sans titre');
         const cuisine = escapeHtml(recipe.nom_cuisine || 'Cuisine non renseignée');
-        const category = escapeHtml(recipe.nom_categorie || 'Categorie non renseignee');
-        const difficulty = escapeHtml(recipe.difficulte || 'Difficulte non renseignee');
+        const category = escapeHtml(recipe.nom_categorie || 'Catégorie non renseignée');
+        const difficulty = escapeHtml(recipe.difficulte || 'Difficulté non renseignée');
         const prep = Number(recipe.temps_realisation_min || 0);
         const cooking = Number(recipe.temps_cuisson_min || 0);
         const author = escapeHtml(recipe.pseudo || ((recipe.prenom || '') + ' ' + (recipe.nom || '')).trim() || 'Auteur inconnu');
@@ -51,10 +51,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     <img src="${image}" class="card-img-top" alt="${title}" style="height:220px;object-fit:cover;">
                     <div class="card-body d-flex flex-column">
                         <h2 class="h5 card-title">${title}</h2>
-                        <p class="card-text mb-2"><strong>Cuisine:</strong> ${cuisine}</p>
-                        <p class="card-text mb-2"><strong>Categorie:</strong> ${category}</p>
-                        <p class="card-text mb-2"><strong>Difficulte:</strong> ${difficulty}</p>
-                        <p class="card-text mb-3"><strong>Temps:</strong> ${prep} min prep + ${cooking} min cuisson</p>
+                        <p class="card-text mb-2"><strong>Type de cuisine :</strong> ${cuisine}</p>
+                        <p class="card-text mb-2"><strong>Catégorie :</strong> ${category}</p>
+                        <p class="card-text mb-2"><strong>Difficulté :</strong> ${difficulty}</p>
+                        <p class="card-text mb-3"><strong>Temps :</strong> ${prep} min prep + ${cooking} min cuisson</p>
                         <p class="card-text text-muted mt-auto">Par ${author}</p>
                         <a class="btn btn-outline-dark mt-2" href="recipe.php?id=${id}">Voir la recette</a>
                     </div>
