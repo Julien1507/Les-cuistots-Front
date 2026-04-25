@@ -8,6 +8,7 @@ include 'header.php';
 		<section class="hero" id="hero">
 			<div class="container-fluid">
 				<div class="wrapper">
+					<p id="message-bienvenue"></p>
 					<h1>Bienvenue sur Les Cuistots</h1>
 					<p>Découvrez des recettes saines et délicieuses pour tous les goûts et tous les régimes alimentaires. Que vous soyez végétarien, végan, ou que vous suiviez un régime spécifique, nous avons des recettes adaptées à vos besoins. Explorez notre collection de recettes nutritives et commencez à cuisiner dès aujourd'hui !</p>
 					<a href="#cta" class="btn">Voir les recettes</a>
