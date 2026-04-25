@@ -24,7 +24,6 @@ include 'header.php';
 <?php
 include 'footer.html';
 ?>
-<script src="../asset/js/config.js"></script>
 <script src="../asset/js/register.js"></script>
 </body>
 </html>
