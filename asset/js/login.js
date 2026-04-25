@@ -1,18 +1,25 @@
 async function login() {
     const email = document.getElementById('email').value;
     const mdp = document.getElementById('mdp').value;
+    const resultat = document.getElementById('resultat');
 
-    const response = await fetch(`${API_URL}/login.php`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, mdp })
-    });
+    try {
+        const response = await fetch(`${API_URL}/login.php`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, mdp })
+        });
 
-    const data = await response.json();
+        const data = await response.json();
 
-    if (data.success) {
-        localStorage.setItem('token', data.token); // stocke le token
-        window.location.href = 'index.php'; // redirige
-        document.getElementById('resultat').innerText = 'Erreur : ' + data.message;
+        if (data.success) {
+            localStorage.setItem('token', data.token);
+            window.location.href = 'index.php';
+            return;
+        }
+
+        resultat.innerText = 'Erreur : ' + (data.message || 'Connexion impossible.');
+    } catch (error) {
+        resultat.innerText = 'Erreur reseau : impossible de contacter le serveur.';
     }
 }
