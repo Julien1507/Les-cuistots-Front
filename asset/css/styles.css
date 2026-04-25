@@ -16,15 +16,15 @@
 @media (min-width: 576px) {
     .nav-custom {
         position: fixed !important;
-        top: 0;
-        right: 0;
-        left: 0;
-        z-index: 1030;
+        top: 0 !important;
+        right: 0 !important;
+        left: 0 !important;
+        z-index: 1030 !important; /* Assurez-vous que la navbar est au-dessus du contenu */
     }
 
     /* On ajoute le décalage sur le main uniquement sur desktop */
-    header + main section:first-of-type {
-        padding-top: 70px; /* Ajustez selon la hauteur de votre navbar */
+    .hero {
+        padding-top: 70px;
     }
 }
 

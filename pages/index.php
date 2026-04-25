@@ -3,8 +3,8 @@ $page_title = "Accueil";
 include 'header.php';
 ?>
 
-	<!--* Partie Hero -->
 	<main>
+		<!--* Partie Hero -->
 		<section class="hero" id="hero">
 			<div class="container-fluid">
 				<div class="wrapper">
