@@ -1,7 +1,8 @@
+let etapes = [];
+let ingredients = [];
 const form = document.querySelector('form');
-const token = localStorage.getItem('token');
 
-if (!token) {
+if (!localStorage.getItem('token')) {
     window.location.href = 'login.php';
 } else {
     form.addEventListener('submit', async function (event) {
@@ -12,7 +13,7 @@ if (!token) {
             const response = await fetch(`${API_URL}/add_recipe.php`, {
                 method: 'POST',
                 headers: {
-                    'Authorization': `Bearer ${token}`
+                    'Authorization': `Bearer ${localStorage.getItem('token')}` // le token reçu au login
                 },
                 body: formData
             });
@@ -71,17 +72,33 @@ document.getElementById('addIngredient').addEventListener('click', function () {
 
 // Gestion des étapes
 document.getElementById('addEtape').addEventListener('click', function () {
+    etapes.push({
+        numero: etapes.length + 1,
+        description: '',
+        duree: ''
+    });
+    
+    renderEtape(etapes.length - 1);
+    sauvegarderEtapes();
+});
+
+function renderEtape(index) {
     const container = document.getElementById('etapes-container');
-    const numero = container.querySelectorAll('.etape-bloc').length + 1;
+    const etape = etapes[index]; // on récupère l'objet dans le tableau
+    
     container.insertAdjacentHTML('beforeend', `
-        <div class="etape-bloc mb-2">
-            <label>Étape ${numero}</label>
-            <textarea class="form-control" name="etape_description[]" rows="2" placeholder="Description de l'étape" required></textarea>
-            <input type="number" class="form-control mt-1" name="etape_duree[]" placeholder="Durée (minutes)" min="0">
+        <div class="etape-bloc mb-2" data-index="${index}">
+            <label>Étape ${etape.numero}</label>
+            <textarea class="form-control" name="etape_description[]" rows="2" placeholder="Description de l'étape" required>${etape.description}</textarea>
+            <input type="number" class="form-control mt-1" name="etape_duree[]" placeholder="Durée (minutes)" min="0" value="${etape.duree}">
             <button type="button" class="btn btn-danger btn-remove mt-1">✕ Supprimer</button>
         </div>
     `);
-});
+}
+
+function sauvegarderEtapes() {
+    localStorage.setItem('etapes', JSON.stringify(etapes));
+}
 
 // Suppression d'un bloc (ingrédient ou étape)
 document.addEventListener('click', function (e) {
