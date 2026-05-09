@@ -14,7 +14,7 @@ async function login() {
 
         if (data.success) {
             localStorage.setItem('token', data.token);
-            window.location.href = 'index.html';
+            window.location.href = '../pages/index.html';
             return;
         }
 
