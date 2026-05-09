@@ -7,7 +7,7 @@ fetch(`${API_URL}/authentification.php`, {
 .then(res => res.json())
 .then(data => {
     if (!data.success) {
-        window.location.href = 'login.php'; // redirige si pas connecté
+        window.location.href = 'login.html'; // redirige si pas connecté
     }
 });
 

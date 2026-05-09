@@ -16,5 +16,5 @@
     console.log('réponse:', data); // 👈 vérifie la réponse du back
 
     localStorage.removeItem('token');
-    window.location.href = 'login.php';
+    window.location.href = '../pages/login.html';
 }
