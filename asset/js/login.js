@@ -1,3 +1,4 @@
+console.log('API_URL au démarrage:', typeof API_URL, API_URL);
 async function login() {
     const email = document.getElementById('email').value;
     const mdp = document.getElementById('mdp').value;
