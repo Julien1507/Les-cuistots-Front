@@ -24,7 +24,7 @@ if (!token) {
                 return;
             }
 
-            window.location.href = data.redirect_url || `recipe.php?id=${data.id_recette}`;
+            window.location.href = data.redirect_url || `recipe.html?id=${data.id_recette}`;
         } catch (error) {
             alert('Erreur réseau. Réessayez.');
         }
@@ -36,6 +36,7 @@ fetch(`${API_URL}/get_cuisines.php`)
     .then(res => res.json())
     .then(cuisines => {
         const select = document.getElementById('id_cuisine');
+        select.innerHTML = '<option value="">-- Choisir --</option>';
         cuisines.forEach(cuisine => {
             const option = document.createElement('option');
             option.value = cuisine.id_cuisine;
@@ -49,6 +50,7 @@ fetch(`${API_URL}/get_categories.php`)
     .then(res => res.json())
     .then(categories => {
         const select = document.getElementById('id_categorie');
+        select.innerHTML = '<option value="">-- Choisir --</option>';
         categories.forEach(categorie => {
             const option = document.createElement('option');
             option.value = categorie.id_categorie;
@@ -98,7 +100,7 @@ document.getElementById('addIngredient').addEventListener('click', function () {
                 style="max-width: 120px"
             >
             <!-- Affiche l'unité automatiquement quand on choisit un ingrédient -->
-            <span class="ingredient-unite text-muted" style="min-width: 80px">--</span>
+            <span class="ingredient-unite text-muted" style="min-width: 80px">N/A</span>
             <button type="button" class="btn btn-danger btn-remove">✕</button>
         </div>
     `);
@@ -112,7 +114,7 @@ document.getElementById('addIngredient').addEventListener('click', function () {
     select.addEventListener('change', function () {
         const selectedOption = this.options[this.selectedIndex];
         // data-unite contient l'unité stockée dans la BDD
-        uniteSpan.textContent = selectedOption.dataset.unite || '--';
+        uniteSpan.textContent = selectedOption.dataset.unite || 'N/A';
     });
 });
 
@@ -124,7 +126,6 @@ document.getElementById('addEtape').addEventListener('click', function () {
         <div class="etape-bloc mb-2">
             <label>Étape ${numero}</label>
             <textarea class="form-control" name="etape_description[]" rows="2" placeholder="Description de l'étape" required></textarea>
-            <input type="number" class="form-control mt-1" name="etape_duree[]" placeholder="Durée (minutes)" min="0">
             <button type="button" class="btn btn-danger btn-remove mt-1">✕ Supprimer</button>
         </div>
     `);
