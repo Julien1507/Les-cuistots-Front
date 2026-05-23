@@ -56,7 +56,7 @@
                     <!-- Difficulté -->
                     <div class="mb-3">
                         <label for="difficulte" class="form-label">Difficulté</label>
-                        <select class="form-control" id="difficulte" name="difficulte">
+                        <select class="form-control" id="difficulte" name="difficulte" required>
                             <option value="facile">Facile</option>
                             <option value="moyen">Moyen</option>
                             <option value="difficile">Difficile</option>
@@ -66,13 +66,7 @@
                     <!-- Temps de réalisation -->
                     <div class="mb-3">
                         <label for="temps_realisation_min" class="form-label">Temps de réalisation (minutes)</label>
-                        <input type="number" class="form-control" id="temps_realisation_min" name="temps_realisation_min" min="1">
-                    </div>
-
-                    <!-- Temps de cuisson -->
-                    <div class="mb-3">
-                        <label for="temps_cuisson_min" class="form-label">Temps de cuisson (minutes)</label>
-                        <input type="number" class="form-control" id="temps_cuisson_min" name="temps_cuisson_min" min="0">
+                        <input type="number" class="form-control" id="temps_realisation_min" name="temps_realisation_min" min="1" required>
                     </div>
 
                     <!-- Ingrédients -->
