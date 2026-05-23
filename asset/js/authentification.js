@@ -1,8 +1,8 @@
 
-const token = localStorage.getItem('token');
+const authToken = localStorage.getItem('token');
 
 fetch(`${API_URL}/authentification.php`, {
-    headers: { 'Authorization': `Bearer ${token}` } // le token reçu au login
+    headers: { 'Authorization': `Bearer ${authToken}` } // le token reçu au login
 })
 .then(res => res.json())
 .then(data => {
