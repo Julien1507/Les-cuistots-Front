@@ -24,7 +24,7 @@ if (!token) {
                 return;
             }
 
-            window.location.href = data.redirect_url || `${FRONT_URL}/recipe.html?id=${data.id_recette}`;
+            window.location.href = `${FRONT_URL_PAGES}/recipe.html?id=${data.id_recette}`;
         } catch (error) {
             alert('Erreur réseau. Réessayez.');
         }
