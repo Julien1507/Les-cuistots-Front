@@ -41,7 +41,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const category = escapeHtml(recipe.nom_categorie || 'Catégorie non renseignée');
         const difficulty = escapeHtml(recipe.difficulte || 'Difficulté non renseignée');
         const prep = Number(recipe.temps_realisation_min || 0);
-        const cooking = Number(recipe.temps_cuisson_min || 0);
         const author = escapeHtml(recipe.pseudo || ((recipe.prenom || '') + ' ' + (recipe.nom || '')).trim() || 'Auteur inconnu');
         const image = normalizeImagePath(String(recipe.image || ''));
 
@@ -54,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <p class="card-text mb-2"><strong>Type de cuisine :</strong> ${cuisine}</p>
                         <p class="card-text mb-2"><strong>Catégorie :</strong> ${category}</p>
                         <p class="card-text mb-2"><strong>Difficulté :</strong> ${difficulty}</p>
-                        <p class="card-text mb-3"><strong>Temps :</strong> ${prep} min prep + ${cooking} min cuisson</p>
+                        <p class="card-text mb-3"><strong>Temps de préparation :</strong> ${prep} min</p>
                         <p class="card-text text-muted mt-auto">Par ${author}</p>
                         <a class="btn btn-outline-dark mt-2" href="recipe.php?id=${id}">Voir la recette</a>
                     </div>
