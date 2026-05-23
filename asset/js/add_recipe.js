@@ -1,8 +1,7 @@
-let etapes = [];
-let ingredients = [];
 const form = document.querySelector('form');
+const token = localStorage.getItem('token');
 
-if (!localStorage.getItem('token')) {
+if (!token) {
     window.location.href = 'login.php';
 } else {
     form.addEventListener('submit', async function (event) {
@@ -13,7 +12,7 @@ if (!localStorage.getItem('token')) {
             const response = await fetch(`${API_URL}/add_recipe.php`, {
                 method: 'POST',
                 headers: {
-                    'Authorization': `Bearer ${localStorage.getItem('token')}` // le token reçu au login
+                    'Authorization': `Bearer ${token}`
                 },
                 body: formData
             });
@@ -31,7 +30,8 @@ if (!localStorage.getItem('token')) {
         }
     });
 }
-// Remplir le select cuisine
+
+// --- Remplir le select cuisine ---
 fetch(`${API_URL}/get_cuisines.php`)
     .then(res => res.json())
     .then(cuisines => {
@@ -44,7 +44,7 @@ fetch(`${API_URL}/get_cuisines.php`)
         });
     });
 
-// Remplir le select catégorie
+// --- Remplir le select catégorie ---
 fetch(`${API_URL}/get_categories.php`)
     .then(res => res.json())
     .then(categories => {
@@ -57,55 +57,83 @@ fetch(`${API_URL}/get_categories.php`)
         });
     });
 
-// Gestion des ingrédients
+// --- Charger la liste des ingrédients depuis la BDD ---
+// On stocke la liste dans une variable pour la réutiliser à chaque clic sur "Ajouter un ingrédient"
+let ingredientsList = [];
+
+fetch(`${API_URL}/get_ingredients.php`)
+    .then(res => res.json())
+    .then(ingredients => {
+        ingredientsList = ingredients;
+    })
+    .catch(() => {
+        console.error('Impossible de charger la liste des ingrédients.');
+    });
+
+// --- Gestion des ingrédients ---
 document.getElementById('addIngredient').addEventListener('click', function () {
     const container = document.getElementById('ingredients-container');
+
+    // On construit les <option> à partir de la liste chargée au démarrage
+    const options = ingredientsList.map(ing =>
+        `<option value="${ing.id_ingredient}" data-unite="${ing.unite_default}">
+            ${ing.nom_ingredient}
+        </option>`
+    ).join('');
+
+    // On ajoute un nouveau bloc ingrédient avec un <select> à la place du champ texte libre
     container.insertAdjacentHTML('beforeend', `
-        <div class="ingredient-bloc d-flex gap-2 mb-2">
-            <input type="text"   class="form-control" name="ingredient_nom[]"      placeholder="Ingrédient" required>
-            <input type="number" class="form-control" name="ingredient_quantite[]" placeholder="Quantité"   min="0" step="0.1">
-            <input type="text"   class="form-control" name="ingredient_unite[]"    placeholder="Unité (g, ml...)">
+        <div class="ingredient-bloc d-flex gap-2 mb-2 align-items-center">
+            <select class="form-control" name="ingredient_id[]" required>
+                <option value="">-- Choisir un ingrédient --</option>
+                ${options}
+            </select>
+            <input 
+                type="number" 
+                class="form-control" 
+                name="ingredient_quantite[]" 
+                placeholder="Quantité" 
+                min="0" 
+                step="0.1" 
+                style="max-width: 120px"
+            >
+            <!-- Affiche l'unité automatiquement quand on choisit un ingrédient -->
+            <span class="ingredient-unite text-muted" style="min-width: 80px">--</span>
             <button type="button" class="btn btn-danger btn-remove">✕</button>
         </div>
     `);
-});
 
-// Gestion des étapes
-document.getElementById('addEtape').addEventListener('click', function () {
-    etapes.push({
-        numero: etapes.length + 1,
-        description: '',
-        duree: ''
+    // Quand l'utilisateur choisit un ingrédient dans le select,
+    // on affiche automatiquement son unité (grammes, ml, etc.)
+    const lastBloc = container.lastElementChild;
+    const select = lastBloc.querySelector('select');
+    const uniteSpan = lastBloc.querySelector('.ingredient-unite');
+
+    select.addEventListener('change', function () {
+        const selectedOption = this.options[this.selectedIndex];
+        // data-unite contient l'unité stockée dans la BDD
+        uniteSpan.textContent = selectedOption.dataset.unite || '--';
     });
-    
-    renderEtape(etapes.length - 1);
-    sauvegarderEtapes();
 });
 
-function renderEtape(index) {
+// --- Gestion des étapes ---
+document.getElementById('addEtape').addEventListener('click', function () {
     const container = document.getElementById('etapes-container');
-    const etape = etapes[index]; // on récupère l'objet dans le tableau
-    
+    const numero = container.querySelectorAll('.etape-bloc').length + 1;
     container.insertAdjacentHTML('beforeend', `
-        <div class="etape-bloc mb-2" data-index="${index}">
-            <label>Étape ${etape.numero}</label>
-            <textarea class="form-control" name="etape_description[]" rows="2" placeholder="Description de l'étape" required>${etape.description}</textarea>
-            <input type="number" class="form-control mt-1" name="etape_duree[]" placeholder="Durée (minutes)" min="0" value="${etape.duree}">
+        <div class="etape-bloc mb-2">
+            <label>Étape ${numero}</label>
+            <textarea class="form-control" name="etape_description[]" rows="2" placeholder="Description de l'étape" required></textarea>
+            <input type="number" class="form-control mt-1" name="etape_duree[]" placeholder="Durée (minutes)" min="0">
             <button type="button" class="btn btn-danger btn-remove mt-1">✕ Supprimer</button>
         </div>
     `);
-}
+});
 
-function sauvegarderEtapes() {
-    localStorage.setItem('etapes', JSON.stringify(etapes));
-}
-
-// Suppression d'un bloc (ingrédient ou étape)
+// --- Suppression d'un bloc (ingrédient ou étape) ---
+// On écoute les clics sur toute la page pour attraper les boutons ajoutés dynamiquement
 document.addEventListener('click', function (e) {
     if (e.target.classList.contains('btn-remove')) {
-        const bloc = e.target.closest('.ingredient-bloc') || e.target.closest('.etape-bloc');
-        if (bloc) {
-            bloc.remove();
-        }
+        e.target.closest('div').remove();
     }
 });
