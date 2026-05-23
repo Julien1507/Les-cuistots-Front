@@ -32,14 +32,24 @@
                         <label for="id_cuisine" class="form-label">Cuisine</label>
                         <select class="form-control" id="id_cuisine" name="id_cuisine" required>
                             <option value="">-- Choisir --</option>
+                            <option value="française">Française</option>
+                            <option value="italienne">Italienne</option>
+                            <option value="espagnole">Espagnole</option>
+                            <option value="japonaise">Japonaise</option>
+                            <option value="thaïlandaise">Thaïlandaise</option>
+                            <option value="chinoise">Chinoise</option>
+                            <option value="africaine">Africaine</option>
                         </select>
                     </div>
 
                     <!-- Catégorie -->
                     <div class="mb-3">
-                        <label for="id_categorie" class="form-label">Catégorie</label>
+                        <label for="id_categorie" class="form-label">Catégorie (ex: Entrée, Plat, Dessert)</label>
                         <select class="form-control" id="id_categorie" name="id_categorie" required>
                             <option value="">-- Choisir --</option>
+                            <option value="entrée">-- Entrée --</option>
+                            <option value="plat">-- Plat --</option>
+                            <option value="dessert">-- Dessert --</option>
                         </select>
                     </div>
 
@@ -47,19 +57,9 @@
                     <div class="mb-3">
                         <label for="difficulte" class="form-label">Difficulté</label>
                         <select class="form-control" id="difficulte" name="difficulte">
-                            <option value="Facile">Facile</option>
-                            <option value="Moyen">Moyen</option>
-                            <option value="Difficile">Difficile</option>
-                        </select>
-                    </div>
-
-                    <!-- Budget -->
-                    <div class="mb-3">
-                        <label for="budget" class="form-label">Budget</label>
-                        <select class="form-control" id="budget" name="budget">
-                            <option value="Économique">Économique</option>
-                            <option value="Moyen">Moyen</option>
-                            <option value="Élevé">Élevé</option>
+                            <option value="facile">Facile</option>
+                            <option value="moyen">Moyen</option>
+                            <option value="difficile">Difficile</option>
                         </select>
                     </div>
 
