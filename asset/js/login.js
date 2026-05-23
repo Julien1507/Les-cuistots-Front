@@ -15,6 +15,7 @@ async function login() {
 
         if (data.success) {
             localStorage.setItem('token', data.token);
+            sessionStorage.setItem('loginSuccessMessage', 'Connexion réussie. Bienvenue sur Les Cuistots !');
             window.location.href = '../pages/index.html';
             return;
         }
@@ -24,3 +25,22 @@ async function login() {
         resultat.innerText = 'Erreur reseau : impossible de contacter le serveur.';
     }
 }
+
+function afficherMessageSuccesLogin() {
+    const messageElement = document.getElementById('message-bienvenue');
+
+    if (!messageElement) {
+        return;
+    }
+
+    const message = sessionStorage.getItem('loginSuccessMessage');
+
+    if (!message) {
+        return;
+    }
+
+    messageElement.innerText = message;
+    sessionStorage.removeItem('loginSuccessMessage');
+}
+
+afficherMessageSuccesLogin();
