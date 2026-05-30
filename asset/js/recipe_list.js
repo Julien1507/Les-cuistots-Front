@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <p class="card-text mb-2"><strong>Difficulté :</strong> ${difficulty}</p>
                         <p class="card-text mb-3"><strong>Temps de préparation :</strong> ${prep} min</p>
                         <p class="card-text text-muted mt-auto">Par ${author}</p>
-                        <a class="btn btn-outline-dark mt-2" href="recipe.php?id=${id}">Voir la recette</a>
+                        <a class="btn btn-outline-dark mt-2" href="recipe.html?id=${id}">Voir la recette</a>
                     </div>
                 </article>
             </div>
