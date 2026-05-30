@@ -1,0 +1,74 @@
+/* ============================================================
+RECIPE_LIST.CSS — Styles spécifiques à la liste des recettes
+   ============================================================ */
+
+/* ---- BARRE DE RECHERCHE ---- */
+.search-bar-wrapper {
+    background-color: white;
+    padding: 24px 0;
+    box-shadow: 0 2px 12px rgba(124, 54, 38, 0.08);
+    position: sticky;
+    top: 70px; /* sous la navbar fixe */
+    z-index: 100;
+}
+
+.search-bar-wrapper .form-control {
+    border: 2px solid #f0e0d6;
+    border-radius: 50px 0 0 50px;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    background-color: var(--bg-clair);
+    color: var(--texte-sombre);
+    box-shadow: none;
+}
+
+.search-bar-wrapper .form-control:focus {
+    border-color: var(--couleur-principale);
+    box-shadow: none;
+}
+
+.search-bar-wrapper .btn-search {
+    background-color: var(--couleur-principale);
+    color: white;
+    border: none;
+    border-radius: 0 50px 50px 0;
+    padding: 12px 28px;
+    font-weight: 700;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.search-bar-wrapper .btn-search:hover {
+    background-color: var(--couleur-secondaire);
+}
+
+/* ---- SECTION RÉSULTATS ---- */
+.section-recettes {
+    padding: 50px 0 70px;
+}
+
+/* ---- FEEDBACK ---- */
+.recipes-feedback {
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 1.5rem;
+}
+
+/* ---- AUCUN RÉSULTAT ---- */
+.no-results {
+    text-align: center;
+    padding: 60px 0;
+    color: #bbb;
+    width: 100%;
+}
+
+.no-results span {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.no-results p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+}

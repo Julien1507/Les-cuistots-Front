@@ -1,0 +1,212 @@
+/* ============================================================
+GLOBAL.CSS — Styles communs à toutes les pages
+Les Cuistots / Flavoria
+   ============================================================ */
+
+/* ---- FONTS ---- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+/* ---- VARIABLES ---- */
+:root {
+    --couleur-principale: #F5853F;
+    --couleur-secondaire: #7C3626;
+    --couleur-police: #ffe7df;
+    --bg-clair: #fff8f4;
+    --texte-sombre: #2a1a10;
+}
+
+/* ---- BASE ---- */
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--bg-clair);
+    color: var(--texte-sombre);
+}
+
+main {
+    margin-top: 70px;
+}
+
+/* ---- NAVBAR ---- */
+.navbar {
+    background-color: var(--couleur-secondaire) !important;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--couleur-police) !important;
+    font-weight: 700;
+}
+
+.nav-link {
+    color: rgba(255, 231, 223, 0.8) !important;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--couleur-principale) !important;
+}
+
+.nav-custom {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1030;
+}
+
+.navbar-collapse {
+    transition: all 0.3s ease-in-out;
+}
+
+/* ---- CARTES RECETTES (utilisées sur index et recipe_list) ---- */
+.carte {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--texte-sombre);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 12px rgba(124, 54, 38, 0.08);
+}
+
+.carte:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(124, 54, 38, 0.15);
+    color: var(--texte-sombre);
+}
+
+.carte-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: #ffe0cc;
+}
+
+.carte-body {
+    padding: 1rem 1.2rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.carte-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.meta-cats {
+    font-size: 0.72rem;
+    color: var(--couleur-principale);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.temps {
+    font-size: 0.78rem;
+    color: #aaa;
+}
+
+.carte-titre {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.6rem;
+    line-height: 1.3;
+}
+
+.carte-auteur {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: auto;
+    margin-bottom: 0.8rem;
+}
+
+.difficulte {
+    font-size: 0.75rem;
+    background-color: var(--bg-clair);
+    color: var(--couleur-secondaire);
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.btn-voir {
+    display: block;
+    text-align: center;
+    background-color: transparent;
+    border: 2px solid var(--couleur-principale);
+    color: var(--couleur-principale);
+    border-radius: 50px;
+    padding: 8px 0;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+    transition: background-color 0.2s, color 0.2s;
+    text-decoration: none;
+}
+
+.btn-voir:hover {
+    background-color: var(--couleur-principale);
+    color: white;
+}
+
+/* ---- EN-TÊTE DE PAGE (page-header) ---- */
+.page-header {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-police);
+    padding: 60px 0 50px;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    font-weight: 300;
+    opacity: 0.85;
+    margin: 0;
+}
+
+/* ---- SECTION TITRE (titre + lien "voir tout") ---- */
+.section-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.8rem;
+}
+
+.section-titre h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--couleur-secondaire);
+}
+
+.voir-tout {
+    color: var(--couleur-principale);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.voir-tout:hover {
+    color: var(--couleur-secondaire);
+}
+
+/* ---- FOOTER ---- */
+footer {
+    background-color: var(--couleur-secondaire) !important;
+}
