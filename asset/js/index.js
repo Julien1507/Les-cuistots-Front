@@ -34,6 +34,7 @@ async function chargerDernieresRecettes() {
                     <p class="carte-titre">${recette.titre}</p>
                     <div class="carte-footer">
                         <span class="difficulte">${recette.difficulte ?? ''}</span>
+                        <button class="btn-coeur" data-id="${recette.id_recette}" title="Ajouter aux favoris">🤍</button>
                     </div>
                 </div>
             </a>
@@ -42,8 +43,10 @@ async function chargerDernieresRecettes() {
 
     } catch (erreur) {
         grille.innerHTML = '<p>Erreur lors du chargement des recettes.</p>';
+        mettreAJourCoeurs();
         console.error(erreur);
     }
 }
 
 document.addEventListener('DOMContentLoaded', chargerDernieresRecettes);
+chargerDernieresRecettes().then(() => chargerEtatFavoris());

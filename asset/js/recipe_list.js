@@ -55,7 +55,14 @@ document.addEventListener('DOMContentLoaded', function () {
                         <p class="card-text mb-2"><strong>Difficulté :</strong> ${difficulty}</p>
                         <p class="card-text mb-3"><strong>Temps de préparation :</strong> ${prep} min</p>
                         <p class="card-text text-muted mt-auto">Par ${author}</p>
-                        <a class="btn btn-outline-dark mt-2" href="recipe.html?id=${id}">Voir la recette</a>
+                        <div class="d-flex gap-2 mt-2">
+                            <a class="btn btn-outline-dark flex-grow-1" href="recipe.html?id=${id}">Voir la recette</a>
+                            <button
+                                class="btn btn-outline-danger btn-coeur"
+                                data-id="${id}"
+                                title="Ajouter aux favoris"
+                            >🤍</button>
+                        </div>
                     </div>
                 </article>
             </div>
@@ -90,6 +97,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         results.innerHTML = recipes.map(recipeCard).join('');
         feedback.textContent = recipes.length + ' recette(s) trouvee(s).';
+        mettreAJourCoeurs();
     }
 
     form.addEventListener('submit', function (event) {
@@ -100,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    loadRecipes('').catch(function () {
+    loadRecipes('').then(() => chargerEtatFavoris()).catch(function () {
         feedback.textContent = 'Impossible de charger les recettes pour le moment.';
     });
 });

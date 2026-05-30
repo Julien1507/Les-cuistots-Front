@@ -33,6 +33,10 @@
     transition: all 0.3s ease-in-out;
 }
 
+html, main, body {
+    min-height: calc(100vh - 130px) !important; /* 70px pour la navbar + 60px pour le footer */
+}
+
 main {
     margin-top: 70px !important;
 }
