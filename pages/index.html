@@ -24,40 +24,14 @@
 		<section class="cta" id="cta">
 			<div class="container-fluid">
 				<div class="wrapper">
-					<a href="recettes.php"><h1>Dernières recettes ajoutées</h1></a>
-					<div class="recettes">
-						<a href="">
-							<div class="recette">
-								<img src="" alt="Image de la recette">
-								<h2>Nom de la recette</h2>
-								<p>Description de la recette</p>
-								<p>Nutriscore :</p>
-							</div>
+					<div class="section-titre">
+						<h2>Dernières recettes ajoutées</h2>
+						<a href="recipe_list.php" class="voir-tout">
+							Voir tout <i class="ti ti-arrow-right" aria-hidden="true"></i>
 						</a>
-						<a href="">
-							<div class="recette">
-								<img src="" alt="Image de la recette">
-								<h2>Nom de la recette</h2>
-								<p>Description de la recette</p>
-								<p>Nutriscore :</p>
-							</div>
-						</a>
-						<a href="">
-							<div class="recette">
-								<img src="" alt="Image de la recette">
-								<h2>Nom de la recette</h2>
-								<p>Description de la recette</p>
-								<p>Nutriscore :</p>
-							</div>
-						</a>
-						<a href="">
-							<div class="recette">
-								<img src="" alt="Image de la recette">
-								<h2>Nom de la recette</h2>
-								<p>Description de la recette</p>
-								<p>Nutriscore :</p>
-							</div>
-						</a>
+					</div>
+					<div class="grille" id="grille-recettes">
+						<!-- Rempli dynamiquement par JS -->
 					</div>
 				</div>
 			</div>
@@ -116,6 +90,7 @@
 <div id="footer-placeholder"></div>
 <script src="../asset/js/config.js"></script>
 <script src="../asset/js/components.js"></script>
+<script src="../asset/js/index.js"></script>
 <script src="../asset/js/logout.js"></script>
 <script src="../asset/js/login.js"></script>
 </body>
