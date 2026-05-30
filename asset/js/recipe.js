@@ -12,8 +12,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   // --- 2. Injecter l'id sur le bouton favoris ---
   const favBtn = document.getElementById('favorite-btn');
   if (favBtn) favBtn.dataset.recipeId = id;
-  // Signaler que la recette est chargée (pour script.js)
-  document.dispatchEvent(new CustomEvent('recipeReady'));
 
   // --- 3. Afficher un message de chargement ---
   afficherChargement();

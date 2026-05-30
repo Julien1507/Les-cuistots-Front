@@ -123,8 +123,98 @@ async function loadMesRecettes() {
 
 // --- Charger les recettes au clic sur l'onglet ---
 document.addEventListener('shown.bs.tab', function (e) {
-    console.log('onglet cliqué :', e.target.getAttribute('href'));
-    if (e.target.getAttribute('href') === '#recettes') {
+    const onglet = e.target.getAttribute('href');
+    if (onglet === '#recettes') {
         loadMesRecettes();
     }
+    if (onglet === '#favoris') {
+        loadMesFavoris();
+    }
 });
+
+// --- Charger les recettes favorites de l'utilisateur ---
+async function loadMesFavoris() {
+    const container = document.getElementById('mes-favoris-liste');
+    container.innerHTML = '<p>Chargement...</p>';
+
+    try {
+        const response = await fetch(`${API_URL}/favorites.php`, {
+            method: 'GET',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        const data = await response.json();
+        const ids = data.favorites || [];
+
+        if (ids.length === 0) {
+            container.innerHTML = '<p>Vous n\'avez pas encore de recettes favorites.</p>';
+            return;
+        }
+
+        const recettes = await Promise.all(
+            ids.map(id =>
+                fetch(`${API_URL}/get_recipe.php?id=` + id)
+                    .then(r => r.json())
+                    .then(p => p.success ? p.recipe.meta || p.recipe : null)
+                    .catch(() => null)
+            )
+        );
+
+        const recettesFiltrees = recettes.filter(Boolean);
+
+        if (recettesFiltrees.length === 0) {
+            container.innerHTML = '<p>Impossible de charger vos favoris.</p>';
+            return;
+        }
+
+        container.innerHTML = recettesFiltrees.map(recipe => `
+            <div class="card mb-3" id="favori-card-${recipe.id_recette}">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title mb-1">${recipe.titre}</h5>
+                        <small class="text-muted">
+                            ${recipe.nom_categorie ?? ''} · ${recipe.nom_cuisine ?? ''} · ${recipe.temps_realisation_min ?? '?'} min
+                        </small>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-sm btn-outline-danger">Voir</a>
+                        <button
+                            class="btn btn-sm btn-danger btn-supprimer-favori"
+                            data-id="${recipe.id_recette}"
+                        >✕</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        // Écouter les clics sur les boutons supprimer
+        container.querySelectorAll('.btn-supprimer-favori').forEach(btn => {
+            btn.addEventListener('click', async function () {
+                const idRecette = Number(this.dataset.id);
+                try {
+                    const res = await fetch(`${API_URL}/favorites.php`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ recipe_id: idRecette, action: 'remove' })
+                    });
+                    const data = await res.json();
+                    if (data.ok) {
+                        document.getElementById('favori-card-' + idRecette)?.remove();
+                        if (container.querySelectorAll('.card').length === 0) {
+                            container.innerHTML = '<p>Vous n\'avez pas encore de recettes favorites.</p>';
+                        }
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            });
+        });
+
+    } catch (err) {
+        container.innerHTML = '<p class="text-danger">Erreur lors du chargement des favoris.</p>';
+        console.error(err);
+    }
+}
