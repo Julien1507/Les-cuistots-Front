@@ -91,3 +91,40 @@ function afficherMessagePassword(texte, type) {
     el.className = `alert alert-${type} mt-3`;
     el.textContent = texte;
 }
+
+// --- Charger les recettes de l'utilisateur ---
+async function loadMesRecettes() {
+    const response = await fetch(`${API_URL}/get_my_recipes.php`, {
+        method: 'GET',
+        headers: { 'Authorization': `Bearer ${token}` }
+    });
+
+    const data = await response.json();
+
+    const container = document.getElementById('mes-recettes-liste');
+
+    if (!data.success || data.recipes.length === 0) {
+        container.innerHTML = '<p>Vous n\'avez pas encore ajouté de recettes.</p>';
+        return;
+    }
+
+    container.innerHTML = data.recipes.map(recipe => `
+        <div class="card mb-3">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="card-title mb-1">${recipe.titre}</h5>
+                    <small class="text-muted">${recipe.nom_categorie ?? ''} · ${recipe.nom_cuisine ?? ''} · ${recipe.temps_realisation_min ?? '?'} min</small>
+                </div>
+                <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-sm btn-outline-primary">Voir</a>
+            </div>
+        </div>
+    `).join('');
+}
+
+// --- Charger les recettes au clic sur l'onglet ---
+document.addEventListener('shown.bs.tab', function (e) {
+    console.log('onglet cliqué :', e.target.getAttribute('href'));
+    if (e.target.getAttribute('href') === '#recettes') {
+        loadMesRecettes();
+    }
+});

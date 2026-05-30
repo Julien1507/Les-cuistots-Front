@@ -11,11 +11,12 @@ async function chargerDernieresRecettes() {
         }
 
         grille.innerHTML = data.recettes.map(recette => {
-            const imageSrc = recette.image ? (recette.image.startsWith('http') ? recette.image : API_URL + '/uploads/' + recette.image) : '../asset/images/recettes/default.png';
+            const imageSrc = recette.image
+    ? (recette.image.startsWith('http') ? recette.image : '../' + recette.image) : '../asset/images/recettes/default.png';
             const categorie = recette.nom_categorie || '';
             const cuisine = recette.nom_cuisine || '';
             return `
-            <a href="recipe.php?id=${recette.id_recette}" class="carte">
+            <a href="recipe.html?id=${recette.id_recette}" class="carte">
                 <img
                     src="${imageSrc}"
                     alt="${recette.titre}"
