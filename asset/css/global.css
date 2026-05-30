@@ -26,6 +26,16 @@ main {
     margin-top: 70px;
 }
 
+/* 70px pour la navbar + 60px pour le footer */
+html, main, body {
+    min-height: calc(100vh - 130px) !important; 
+}
+
+main {
+    margin-top: 70px !important;
+}
+
+
 /* ---- NAVBAR ---- */
 .navbar {
     background-color: var(--couleur-secondaire) !important;
