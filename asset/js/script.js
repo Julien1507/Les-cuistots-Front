@@ -1,126 +1,109 @@
-// Ce script gère la soumission du formulaire de connexion.
-fetch('http://localhost/back/login.php', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: email, mdp: mdp })
-})
-.then(res => res.json())
-.then(data => {
-    if (data.success) {
-        window.location.href = 'dashboard.html';
-    } else {
-        console.log(data.message); // "Email ou mot de passe incorrect"
+// Gestion du bouton "Ajouter aux favoris" sur la fiche recette
+
+// On attend l'événement "recipeReady" émis par recipe.js
+// car le data-recipe-id est injecté de manière asynchrone
+document.addEventListener('recipeReady', function () {
+
+    const favoriteButton = document.getElementById('favorite-btn');
+    const feedback       = document.getElementById('favorite-feedback');
+
+    if (!favoriteButton) return;
+
+    const recipeId  = Number(favoriteButton.dataset.recipeId || 0);
+    const authToken = localStorage.getItem('token') || localStorage.getItem('authToken');
+
+    // On utilise API_URL défini dans config.js (pas d'URL en dur)
+    const favoritesApiUrl = API_URL + '/favorites.php';
+
+    let favoriteState = false;
+
+    // --- Mettre à jour l'apparence du bouton selon l'état ---
+    function renderButtonState() {
+        if (favoriteState) {
+            favoriteButton.textContent = 'Retirer des favoris';
+            favoriteButton.classList.remove('btn-outline-danger');
+            favoriteButton.classList.add('btn-danger');
+        } else {
+            favoriteButton.textContent = 'Ajouter aux favoris';
+            favoriteButton.classList.remove('btn-danger');
+            favoriteButton.classList.add('btn-outline-danger');
+        }
     }
-});
 
-/** Ce script gère l'état du bouton "Ajouter aux favoris" 
- * sur la page de détails de la recette. Il vérifie si l'utilisateur 
- * est connecté, récupère l'état actuel des favoris pour la recette, 
- * et permet à l'utilisateur de basculer cet état en cliquant sur le bouton. 
- * Les retours d'état sont affichés à l'utilisateur via un élément de feedback.
-*/
-document.addEventListener("DOMContentLoaded", function () {
-	const favoriteButton = document.getElementById("favorite-btn");
-	const feedback = document.getElementById("favorite-feedback");
+    // --- Désactiver le bouton avec un message (utilisateur non connecté, erreur...) ---
+    function disableButton(message) {
+        favoriteButton.disabled = true;
+        favoriteButton.classList.remove('btn-danger', 'btn-outline-danger');
+        favoriteButton.classList.add('btn-secondary');
+        if (feedback) feedback.textContent = message;
+    }
 
-	if (!favoriteButton) {
-		return;
-	}
+    // --- Récupérer l'état favori actuel depuis l'API ---
+    async function loadFavoriteState() {
+        const response = await fetch(
+            favoritesApiUrl + '?recipe_id=' + encodeURIComponent(recipeId),
+            {
+                method: 'GET',
+                headers: { 'Authorization': 'Bearer ' + authToken }
+            }
+        );
 
-	const recipeId = Number(favoriteButton.dataset.recipeId || 0);
-	const authToken = localStorage.getItem("token") || localStorage.getItem("authToken");
-	const favoritesApiUrl = "/Lescuistots-Backend/api/favorites.php";
+        if (!response.ok) throw new Error('Impossible de charger l\'état favori.');
 
-	let favoriteState = false;
+        const payload = await response.json();
+        favoriteState = Boolean(payload.is_favorite);
+        renderButtonState();
+    }
 
-	function renderButtonState() {
-		if (favoriteState) {
-			favoriteButton.textContent = "Retirer des favoris";
-			favoriteButton.classList.remove("btn-outline-danger");
-			favoriteButton.classList.add("btn-danger");
-		} else {
-			favoriteButton.textContent = "Ajouter aux favoris";
-			favoriteButton.classList.remove("btn-danger");
-			favoriteButton.classList.add("btn-outline-danger");
-		}
-	}
+    // --- Basculer l'état favori (ajouter / retirer) ---
+    async function toggleFavorite() {
+        const response = await fetch(favoritesApiUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + authToken
+            },
+            body: JSON.stringify({
+                recipe_id: recipeId,
+                action: 'toggle'
+            })
+        });
 
-	function disableButton(message) {
-		favoriteButton.disabled = true;
-		favoriteButton.classList.remove("btn-danger", "btn-outline-danger");
-		favoriteButton.classList.add("btn-secondary");
-		if (feedback) {
-			feedback.textContent = message;
-		}
-	}
+        if (!response.ok) throw new Error('Impossible de mettre à jour le favori.');
 
-	async function loadFavoriteState() {
-		const response = await fetch(
-			favoritesApiUrl + "?recipe_id=" + encodeURIComponent(recipeId),
-			{
-				method: "GET",
-				headers: {
-					Authorization: "Bearer " + authToken,
-				},
-			}
-		);
+        const payload = await response.json();
+        favoriteState = Boolean(payload.is_favorite);
+        renderButtonState();
 
-		if (!response.ok) {
-			throw new Error("Unable to fetch favorite state");
-		}
+        if (feedback) {
+            feedback.textContent = favoriteState
+                ? 'Recette ajoutée aux favoris.'
+                : 'Recette retirée des favoris.';
+        }
+    }
 
-		const payload = await response.json();
-		favoriteState = Boolean(payload.is_favorite);
-		renderButtonState();
-	}
+    // --- Vérifications avant de tout lancer ---
 
-	async function toggleFavorite() {
-		const response = await fetch(favoritesApiUrl, {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: "Bearer " + authToken,
-			},
-			body: JSON.stringify({
-				recipe_id: recipeId,
-				action: "toggle",
-			}),
-		});
+    if (recipeId <= 0) {
+        disableButton('Identifiant de recette invalide.');
+        return;
+    }
 
-		if (!response.ok) {
-			throw new Error("Unable to update favorite");
-		}
+    if (!authToken) {
+        disableButton('Connectez-vous pour ajouter cette recette aux favoris.');
+        return;
+    }
 
-		const payload = await response.json();
-		favoriteState = Boolean(payload.is_favorite);
-		renderButtonState();
+    // Charger l'état initial
+    loadFavoriteState().catch(function () {
+        disableButton('Erreur lors du chargement des favoris.');
+    });
 
-		if (feedback) {
-			feedback.textContent = favoriteState
-				? "Recette ajoutee aux favoris."
-				: "Recette retiree des favoris.";
-		}
-	}
+    // Écouter le clic
+    favoriteButton.addEventListener('click', function () {
+        toggleFavorite().catch(function () {
+            if (feedback) feedback.textContent = 'Une erreur est survenue. Réessayez.';
+        });
+    });
 
-	if (recipeId <= 0) {
-		disableButton("Impossible de trouver l'identifiant de la recette.");
-		return;
-	}
-
-	if (!authToken) {
-		disableButton("Connectez-vous pour ajouter cette recette aux favoris.");
-		return;
-	}
-
-	loadFavoriteState().catch(function () {
-		disableButton("Une erreur est survenue lors du chargement des favoris.");
-	});
-
-	favoriteButton.addEventListener("click", function () {
-		toggleFavorite().catch(function () {
-			if (feedback) {
-				feedback.textContent = "Une erreur est survenue lors de la mise a jour.";
-			}
-		});
-	});
 });

@@ -1,89 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Recette</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche recette — Les Cuistots</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Styles du projet -->
+    <link rel="stylesheet" href="../asset/css/styles.css">
 </head>
 <body>
+
 <div id="header-placeholder"></div>
-    <main>
-        <!--* Fiche individuelle de recette -->
-        <section class="recipe" id="recipe">
-            <div class="container-fluid">
-                <div class="wrapper">
-                    <h1 id="recipe-title">Nom de la recette</h1>
-                    <img id="recipe-image" src="" alt="Image de la recette">
-                    <p id="recipe-description">Description détaillée de la recette, les étapes de préparation, les ingrédients nécessaires, etc.</p>
-                    <p id="nutriscore">Nutriscore :</p>
-                    <p id="author"></p>
 
-                    <div id="recipe-meta">
-                        <p><strong>Temps de préparation :</strong> <span id="prep-time"></span></p>
-                        <p><strong>Origine (cuisine) :</strong> <span id="cuisine-origin"></span></p>
-                        <p><strong>Complexité :</strong> <span id="difficulty"></span></p>
-                        <p><strong>Catégorie :</strong> <span id="category"></span></p>
-                    </div>
+<main>
 
-                    <h3>Ingrédients</h3>
-                    <ul id="ingredients-list">
-                        <!-- populated dynamically -->
-                    </ul>
+    <!-- Fiche détaillée de la recette -->
+    <section class="recipe py-5" id="recipe">
+        <div class="container">
 
-                    <h3>Étapes</h3>
-                    <ol id="steps-list">
-                        <!-- populated dynamically -->
-                    </ol>
-                    <p id="author"></p>
-                    <!-- Bouton pour ajouter à ses favoris -->
-                    <button
-                        type="button"
-                        id="favorite-btn"
-                        class="btn btn-outline-danger"
-                        data-recipe-id="<?php echo (int)($_GET['id'] ?? 0); ?>"
-                    >
-                        Ajouter aux favoris
-                    </button>
-                    <p id="favorite-feedback" class="mt-2"></p>
-                </div>
+            <h1 id="recipe-title" class="mb-3">Chargement...</h1>
+
+            <img
+                id="recipe-image"
+                src=""
+                alt=""
+                class="img-fluid rounded mb-4"
+            >
+
+            <p id="recipe-description" class="lead mb-3"></p>
+
+            <p id="author" class="text-muted mb-2"></p>
+
+            <p id="nutriscore" class="mb-4"></p>
+
+            <!-- Métadonnées de la recette -->
+            <div id="recipe-meta" class="mb-4">
+                <p><strong>Temps de préparation :</strong> <span id="prep-time"></span></p>
+                <p><strong>Origine (cuisine) :</strong> <span id="cuisine-origin"></span></p>
+                <p><strong>Complexité :</strong> <span id="difficulty"></span></p>
+                <p><strong>Catégorie :</strong> <span id="category"></span></p>
             </div>
-        </section>
-        <!-- Liens vers d'autres recettes -->
-        <section>
-            <div class="container-fluid">
-                <div class="wrapper">
-                    <h2>Ces recettes pourraient également vous intéresser</h2>
-                    <div class="recettes">
-                        <a href="">
-                            <div class="recette">
-                                <img src="" alt="Image de la recette">
-                                <h3>Nom de la recette similaire 1</h3>
-                            </div>
-                        </a>
-                        <a href="">
-                            <div class="recette">
-                                <img src="" alt="Image de la recette">
-                                <h3>Nom de la recette similaire 2</h3>
-                            </div>
-                        </a>
-                        <a href="">
-                            <div class="recette">
-                                <img src="" alt="Image de la recette">
-                                <h3>Nom de la recette similaire 3</h3>
-                            </div>
-                        </a>
-                    </div>
-                </div>
+
+            <!-- Ingrédients -->
+            <h2 class="mb-3">Ingrédients</h2>
+            <ul id="ingredients-list" class="mb-4">
+                <!-- Rempli dynamiquement par recipe.js -->
+            </ul>
+
+            <!-- Étapes -->
+            <h2 class="mb-3">Étapes de préparation</h2>
+            <ol id="steps-list" class="mb-4">
+                <!-- Rempli dynamiquement par recipe.js -->
+            </ol>
+
+            <!-- Bouton favoris — data-recipe-id est injecté par recipe.js -->
+            <button
+                type="button"
+                id="favorite-btn"
+                class="btn btn-outline-danger"
+                data-recipe-id=""
+            >
+                Ajouter aux favoris
+            </button>
+            <p id="favorite-feedback" class="mt-2"></p>
+
+        </div>
+    </section>
+
+    <!-- TODO (Option D) : Recettes similaires — à rendre dynamique -->
+    <!--
+    <section class="py-5">
+        <div class="container">
+            <h2>Ces recettes pourraient également vous intéresser</h2>
+            <div id="similar-recipes" class="row g-3">
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
+    -->
+
+</main>
 
 <div id="footer-placeholder"></div>
+
+<!-- Scripts — ordre important : config.js en premier -->
 <script src="../asset/js/config.js"></script>
 <script src="../asset/js/components.js"></script>
 <script src="../asset/js/recipe.js"></script>
 <script src="../asset/js/script.js"></script>
 <script src="../asset/js/logout.js"></script>
 <script src="../asset/js/login.js"></script>
+
 </body>
 </html>
