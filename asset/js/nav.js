@@ -1,6 +1,11 @@
-async function initNav() {
+    async function initNav() {
+    const navAuth = document.getElementById('nav-auth');
     const token = localStorage.getItem('token');
-    if (!token) return;
+
+    if (!token) {
+        navAuth.style.visibility = 'visible'; // pas de token, on affiche direct
+        return;
+    }
 
     try {
         const response = await fetch(`${API_URL}/authentification.php`, {
@@ -17,7 +22,8 @@ async function initNav() {
     } catch (error) {
         console.error('Erreur nav :', error);
     }
-};
+
+    navAuth.style.visibility = 'visible'; //  on affiche une fois que c'est prêt
 
 function renderLoggedIn(user) {
     const navAuth = document.getElementById('nav-auth');
@@ -30,4 +36,7 @@ function renderLoggedIn(user) {
         <li class="nav-item"><a href="profile.html" class="nav-link">Mon profil</a></li>
         <li class="nav-item"><a href="#" class="nav-link text-warning" onclick="logout()">Déconnexion</a></li>
     `;
+}
+
+
 }
