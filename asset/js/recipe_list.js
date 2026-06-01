@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const input = document.getElementById('recipe-search-input');
     const results = document.getElementById('recipes-results');
     const feedback = document.getElementById('recipes-feedback');
-    const placeholderImage = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"%3E%3Crect width="800" height="500" fill="%23f2efe9"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="34" fill="%23807a72"%3ERecette%20sans%20image%3C/text%3E%3C/svg%3E';
+    const placeholderImage = '../asset/images/recettes/default.png';
 
     if (!form || !input || !results || !feedback) {
         return;
