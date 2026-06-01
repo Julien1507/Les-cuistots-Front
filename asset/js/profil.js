@@ -116,6 +116,7 @@ async function loadMesRecettes() {
                     <small class="text-muted">${recipe.nom_categorie ?? ''} · ${recipe.nom_cuisine ?? ''} · ${recipe.temps_realisation_min ?? '?'} min</small>
                 </div>
                 <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-sm btn-outline-primary">Voir</a>
+                <a href="edit_recipe.html?id=${recipe.id_recette}" class="btn btn-sm btn-outline-primary">Modifier</a>
             </div>
         </div>
     `).join('');
