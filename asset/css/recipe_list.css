@@ -3,6 +3,8 @@ RECIPE_LIST.CSS — Styles spécifiques à la liste des recettes
    ============================================================ */
 
 /* ---- BARRE DE RECHERCHE ---- */
+
+
 .search-bar-wrapper {
     background-color: white;
     padding: 24px 0;
