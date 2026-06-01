@@ -8,6 +8,8 @@ async function includeHTML(id, fichier) {
 async function loadComponents() {
     await includeHTML('header-placeholder', '../components/header.html');
     await includeHTML('footer-placeholder', '../components/footer.html');
+
+    initNav();
 }
 
 loadComponents();

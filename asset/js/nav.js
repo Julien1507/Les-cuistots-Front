@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', async function () {
+async function initNav() {
     const token = localStorage.getItem('token');
     if (!token) return;
 
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     } catch (error) {
         console.error('Erreur nav :', error);
     }
-});
+};
 
 function renderLoggedIn(user) {
     const navAuth = document.getElementById('nav-auth');
@@ -27,7 +27,7 @@ function renderLoggedIn(user) {
         : '';
 
     navAuth.innerHTML = `
-        <li class="nav-item"><a href="profile.php" class="nav-link">Mon profil</a></li>
+        <li class="nav-item"><a href="profile.html" class="nav-link">Mon profil</a></li>
         <li class="nav-item"><a href="#" class="nav-link text-warning" onclick="logout()">Déconnexion</a></li>
     `;
 }
