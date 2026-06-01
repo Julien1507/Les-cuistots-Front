@@ -1,8 +1,6 @@
 document.addEventListener('DOMContentLoaded', async function () {
-    console.log('nav.js chargé');/*  */
     const token = localStorage.getItem('token');
-    console.log('token :', token); /*  */
-    if (!token) return; // rien à faire, les liens par défaut sont déjà là
+    if (!token) return;
 
     try {
         const response = await fetch(`${API_URL}/authentification.php`, {
@@ -10,14 +8,26 @@ document.addEventListener('DOMContentLoaded', async function () {
             headers: { 'Authorization': 'Bearer ' + token }
         });
         const data = await response.json();
-        console.log('data :', data);
 
         if (data.success && data.user) {
             renderLoggedIn(data.user);
         } else {
-            localStorage.removeItem('token'); // token expiré, on nettoie
+            localStorage.removeItem('token');
         }
     } catch (error) {
         console.error('Erreur nav :', error);
     }
 });
+
+function renderLoggedIn(user) {
+    const navAuth = document.getElementById('nav-auth');
+    const pseudo = user.pseudo || user.prenom || 'Mon profil';
+    const adminLink = Number(user.id_type_utilisateur) === 1
+        ? `<li class="nav-item"><a href="back-office.php" class="nav-link text-info">⚙ Admin</a></li>`
+        : '';
+
+    navAuth.innerHTML = `
+        <li class="nav-item"><a href="profile.php" class="nav-link">Mon profil</a></li>
+        <li class="nav-item"><a href="#" class="nav-link text-warning" onclick="logout()">Déconnexion</a></li>
+    `;
+}
