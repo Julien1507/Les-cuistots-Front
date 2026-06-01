@@ -23,12 +23,13 @@ body {
 }
 
 main {
-    margin-top: 70px;
+    margin-top: 70px; /* Compense la hauteur de la navbar fixe */
 }
 
 /* ---- NAVBAR ---- */
 .navbar {
     background-color: var(--couleur-secondaire) !important;
+    min-height: 70px;
 }
 
 .navbar-brand {
