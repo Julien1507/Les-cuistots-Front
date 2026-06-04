@@ -37,9 +37,13 @@ main {
 
 
 /* ---- NAVBAR ---- */
-.navbar {
-    background-color: var(--couleur-secondaire) !important;
+header .navbar {
+    background-color: var(--bg-clair) !important;
     min-height: 70px;
+}
+
+header .navbar-nav {
+    padding-top: 22px;
 }
 
 .navbar-brand {
@@ -55,12 +59,14 @@ main {
 }
 
 .nav-link {
-    color: rgba(255, 231, 223, 0.8) !important;
-    transition: color 0.2s;
+    color: var(--couleur-secondaire) !important;
+    transition: all 0.2s ease-in-out;
 }
 
 .nav-link:hover {
     color: var(--couleur-principale) !important;
+    transform: translateY(-2px);
+    transition: all 0.2s ease-in-out;
 }
 
 .nav-custom {
@@ -224,5 +230,18 @@ main {
 
 /* ---- FOOTER ---- */
 footer {
-    background-color: var(--couleur-secondaire) !important;
+    background-color: var(--couleur-clair) !important;
+}
+
+footer h6 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--couleur-secondaire);
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: var(--couleur-secondaire);
+    margin-bottom: 0.5rem;
 }
