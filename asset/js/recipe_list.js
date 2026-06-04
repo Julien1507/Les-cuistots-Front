@@ -56,9 +56,9 @@ document.addEventListener('DOMContentLoaded', function () {
                         <p class="card-text mb-3"><strong>Temps de préparation :</strong> ${prep} min</p>
                         <p class="card-text text-muted mt-auto">Par ${author}</p>
                         <div class="d-flex gap-2 mt-2">
-                            <a class="btn btn-outline-dark flex-grow-1" href="recipe.html?id=${id}">Voir la recette</a>
+                            <a class="btn btn-primary flex-grow-1" href="recipe.html?id=${id}">Voir la recette</a>
                             <button
-                                class="btn btn-outline-danger btn-coeur"
+                                class="btn btn-outline-danger btn-coeur "
                                 data-id="${id}"
                                 title="Ajouter aux favoris"
                             >🤍</button>
