@@ -1,0 +1,184 @@
+/* ===== add_recipe.css ===== */
+
+#add-recipe .wrapper {
+    max-width: 760px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Carte de section */
+.recipe-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Titre de section */
+.recipe-card .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #6c757d;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Zone d'upload image */
+.img-upload-zone {
+    width: 100%;
+    min-height: 130px;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #adb5bd;
+    font-size: 14px;
+    cursor: pointer;
+    background: #f8f9fa;
+    transition: border-color .2s;
+    position: relative;
+}
+
+.img-upload-zone:hover {
+    border-color: #adb5bd;
+}
+
+/* Masquer l'input file natif, la zone entière est cliquable */
+.img-upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Boutons de difficulté */
+.diff-group {
+    display: flex;
+    gap: 8px;
+}
+
+.diff-btn {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+    color: #6c757d;
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+}
+
+.diff-btn:hover {
+    border-color: #adb5bd;
+}
+
+.diff-btn.active {
+    border-color: #198754;
+    background: #d1e7dd;
+    color: #0a3622;
+    font-weight: 500;
+}
+
+/* Ligne ingrédient */
+.ingredient-row {
+    display: grid;
+    grid-template-columns: 1fr 90px 80px 38px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.ingredient-row-header {
+    font-size: 12px;
+    color: #adb5bd;
+    margin-bottom: 4px;
+}
+
+/* Ligne étape */
+.etape-row {
+    display: grid;
+    grid-template-columns: 32px 1fr 38px;
+    gap: 8px;
+    align-items: start;
+    margin-bottom: 10px;
+}
+
+.etape-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f1f3f5;
+    border: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6c757d;
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+/* Bouton supprimer (×) */
+.btn-delete {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background: transparent;
+    color: #adb5bd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .15s;
+    flex-shrink: 0;
+}
+
+.btn-delete:hover {
+    border-color: #dc3545;
+    color: #dc3545;
+    background: #fff5f5;
+}
+
+/* Bouton soumettre */
+.btn-submit-recipe {
+    width: 100%;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 10px;
+    margin-top: .5rem;
+}
+
+/* Aperçu image */
+.img-preview-thumb {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.img-upload-zone:has(img) {
+    padding: 0;
+    border-style: solid;
+    overflow: hidden;
+    flex-direction: column;
+    gap: 0;
+}
+
+.img-upload-zone:has(img) .btn {
+    margin: 8px;
+}

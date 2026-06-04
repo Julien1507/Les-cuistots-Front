@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Ajouter une recette</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une recette</title>
     <link rel="stylesheet" href="../asset/css/global.css">
+    <link rel="stylesheet" href="../asset/css/add_recipe.css">
 </head>
 <body>
 <div id="header-placeholder"></div>
@@ -13,71 +14,86 @@
     <section id="add-recipe">
         <div class="container-fluid">
             <div class="wrapper">
-                <h1>Ajouter une recette</h1>
-                <form enctype="multipart/form-data">
+                <h1 class="mb-4">Ajouter une recette</h1>
+
+                <form id="add-recipe-form" enctype="multipart/form-data">
 
                     <!-- Image -->
-                    <div class="mb-3">
-                        <label for="image" class="form-label">Image de la recette</label>
-                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                    <div class="recipe-card">
+                        <div class="section-title">Image</div>
+                        <div class="img-upload-zone">
+                            <input type="file" id="image" name="image" accept="image/*">
+                            <span style="font-size: 2rem;">🖼️</span>
+                            <span>Cliquer pour choisir une image</span>
+                        </div>
                     </div>
 
-                    <!-- Titre -->
-                    <div class="mb-3">
-                        <label for="titre" class="form-label">Titre de la recette</label>
-                        <input type="text" class="form-control" id="titre" name="titre" required>
-                    </div>
+                    <!-- Infos générales -->
+                    <div class="recipe-card">
+                        <div class="section-title">Informations générales</div>
 
-                    <!-- Cuisine -->
-                    <div class="mb-3">
-                        <label for="id_cuisine" class="form-label">Cuisine</label>
-                        <select class="form-control" id="id_cuisine" name="id_cuisine" required>
-                            <option value="">-- Choisir --</option>
-                        </select>
-                    </div>
+                        <div class="mb-3">
+                            <label for="titre" class="form-label">Titre de la recette</label>
+                            <input type="text" class="form-control" id="titre" name="titre"
+                                   placeholder="Ex : Tarte aux pommes" required>
+                        </div>
 
-                    <!-- Catégorie -->
-                    <div class="mb-3">
-                        <label for="id_categorie" class="form-label">Catégorie (ex: Entrée, Plat, Dessert)</label>
-                        <select class="form-control" id="id_categorie" name="id_categorie" required>
-                            <option value="">-- Choisir --</option>
-                            <option value="Facile">Facile</option>
-                            <option value="Moyen">Moyen</option>
-                            <option value="Difficile">Difficile</option>
-                        </select>
-                    </div>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label for="id_cuisine" class="form-label">Cuisine</label>
+                                <select class="form-select" id="id_cuisine" name="id_cuisine" required>
+                                    <option value="">-- Choisir --</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="id_categorie" class="form-label">Catégorie</label>
+                                <select class="form-select" id="id_categorie" name="id_categorie" required>
+                                    <option value="">-- Choisir --</option>
+                                </select>
+                            </div>
+                        </div>
 
-                    <!-- Difficulté -->
-                    <div class="mb-3">
-                        <label for="difficulte" class="form-label">Difficulté</label>
-                        <select class="form-control" id="difficulte" name="difficulte" required>
-                            <option value="facile">Facile</option>
-                            <option value="moyen">Moyen</option>
-                            <option value="difficile">Difficile</option>
-                        </select>
-                    </div>
-
-                    <!-- Temps de réalisation -->
-                    <div class="mb-3">
-                        <label for="temps_realisation_min" class="form-label">Temps de réalisation (minutes)</label>
-                        <input type="number" class="form-control" id="temps_realisation_min" name="temps_realisation_min" min="1" required>
+                        <div class="row g-3 mt-1">
+                            <div class="col-sm-6">
+                                <label for="temps_realisation_min" class="form-label">Temps (minutes)</label>
+                                <input type="number" class="form-control" id="temps_realisation_min"
+                                       name="temps_realisation_min" min="1" placeholder="45" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label d-block">Difficulté</label>
+                                <div class="diff-group" id="diff-group">
+                                    <button type="button" class="diff-btn active" data-value="facile">Facile</button>
+                                    <button type="button" class="diff-btn" data-value="moyen">Moyen</button>
+                                    <button type="button" class="diff-btn" data-value="difficile">Difficile</button>
+                                </div>
+                                <!-- Champ caché pour récupérer la valeur en JS -->
+                                <input type="hidden" id="difficulte" name="difficulte" value="facile">
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Ingrédients -->
-                    <div class="mb-3">
-                        <h2>Ingrédients</h2>
+                    <div class="recipe-card">
+                        <div class="section-title">Ingrédients</div>
                         <div id="ingredients-container"></div>
-                        <button type="button" id="addIngredient" class="btn btn-secondary mt-2">+ Ajouter un ingrédient</button>
+                        <button type="button" id="addIngredient" class="btn btn-outline-secondary btn-sm mt-1">
+                            + Ajouter un ingrédient
+                        </button>
                     </div>
 
                     <!-- Étapes -->
-                    <div class="mb-3">
-                        <h2>Étapes de préparation</h2>
+                    <div class="recipe-card">
+                        <div class="section-title">Étapes de préparation</div>
                         <div id="etapes-container"></div>
-                        <button type="button" id="addEtape" class="btn btn-secondary mt-2">+ Ajouter une étape</button>
+                        <button type="button" id="addEtape" class="btn btn-outline-secondary btn-sm mt-1">
+                            + Ajouter une étape
+                        </button>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Ajouter la recette</button>
+                    <button type="submit" class="btn btn-success btn-submit-recipe">
+                        ✓ Publier la recette
+                    </button>
+
                 </form>
             </div>
         </div>
@@ -89,7 +105,7 @@
 <script src="../asset/js/components.js"></script>
 <script src="../asset/js/add_recipe.js"></script>
 <script src="../asset/js/authentification.js"></script>
-<script src="../asset/js/logout.js"></script>  
+<script src="../asset/js/logout.js"></script>
 <script src="../asset/js/login.js"></script>
 <script src="../asset/js/nav.js"></script>
 </body>

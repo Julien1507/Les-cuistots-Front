@@ -1,6 +1,53 @@
 const form = document.querySelector('form');
 const token = localStorage.getItem('token');
 
+// --- Aperçu de l'image uploadée ---
+document.getElementById('image').addEventListener('change', function () {
+    const file = this.files[0];
+    const zone = document.querySelector('.img-upload-zone');
+
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        // Remplace le contenu de la zone par l'aperçu
+        zone.innerHTML = `
+            <img src="${e.target.result}" alt="Aperçu de la recette" class="img-preview-thumb">
+            <button type="button" id="removeImage" class="btn btn-sm btn-outline-danger mt-2">
+                ✕ Supprimer l'image
+            </button>
+            <input type="file" id="image" name="image" accept="image/*" style="display:none">
+        `;
+
+        // Bouton pour annuler et revenir à la zone vide
+        document.getElementById('removeImage').addEventListener('click', function (e) {
+            e.stopPropagation(); // évite de rouvrir le sélecteur de fichier
+            resetImageZone();
+        });
+    };
+    reader.readAsDataURL(file);
+});
+
+function resetImageZone() {
+    const zone = document.querySelector('.img-upload-zone');
+    zone.innerHTML = `
+        <input type="file" id="image" name="image" accept="image/*">
+        <span style="font-size: 2rem;">🖼️</span>
+        <span>Cliquer pour choisir une image</span>
+    `;
+    // Réattache le listener sur le nouvel input recréé
+    document.getElementById('image').addEventListener('change', arguments.callee.__wrapper__);
+}
+
+// Gestion des boutons de difficulté
+document.querySelectorAll('#diff-group .diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('#diff-group .diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('difficulte').value = btn.dataset.value;
+    });
+});
+
 if (!token) {
     window.location.href = 'login.php';
 } else {
@@ -138,3 +185,40 @@ document.addEventListener('click', function (e) {
         e.target.closest('div').remove();
     }
 });
+
+// --- Aperçu de l'image uploadée ---
+function attachImageListener() {
+    document.getElementById('image').addEventListener('change', function () {
+        const file = this.files[0];
+        const zone = document.querySelector('.img-upload-zone');
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            zone.innerHTML = `
+                <img src="${e.target.result}" alt="Aperçu" class="img-preview-thumb">
+                <button type="button" id="removeImage" class="btn btn-sm btn-outline-danger mt-2">
+                    ✕ Supprimer l'image
+                </button>
+                <input type="file" id="image" name="image" accept="image/*" style="display:none">
+            `;
+            document.getElementById('removeImage').addEventListener('click', function (e) {
+                e.stopPropagation();
+                resetImageZone();
+            });
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+function resetImageZone() {
+    const zone = document.querySelector('.img-upload-zone');
+    zone.innerHTML = `
+        <input type="file" id="image" name="image" accept="image/*">
+        <span style="font-size: 2rem;">🖼️</span>
+        <span>Cliquer pour choisir une image</span>
+    `;
+    attachImageListener(); // réattache le listener sur le nouvel input
+}
+
+attachImageListener(); // premier appel au chargement de la page
