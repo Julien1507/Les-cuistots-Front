@@ -37,9 +37,11 @@ main {
 
 
 /* ---- NAVBAR ---- */
+
 header .navbar {
-    background-color: var(--bg-clair) !important;
+    background-color: var(--couleur-secondaire) !important;
     min-height: 70px;
+    box-shadow: 0 1px 8px hsla(23, 46%, 11%, 0.2);
 }
 
 header .navbar-nav {
@@ -59,7 +61,7 @@ header .navbar-nav {
 }
 
 .nav-link {
-    color: var(--couleur-secondaire) !important;
+    color: var(--couleur-police) !important;
     transition: all 0.2s ease-in-out;
 }
 
@@ -230,18 +232,18 @@ header .navbar-nav {
 
 /* ---- FOOTER ---- */
 footer {
-    background-color: var(--couleur-clair) !important;
+    background-color: var(--couleur-secondaire) !important;
 }
 
 footer h6 {
     font-size: 1.2rem;
     font-weight: 700;
     margin-bottom: 1rem;
-    color: var(--couleur-secondaire);
+    color: var(--couleur-police);
 }
 
 footer p {
     font-size: 0.9rem;
-    color: var(--couleur-secondaire);
+    color: var(--couleur-police);
     margin-bottom: 0.5rem;
 }
