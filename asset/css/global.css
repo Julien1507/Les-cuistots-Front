@@ -49,6 +49,11 @@ main {
     font-weight: 700;
 }
 
+.navbar-brand img {
+    height: 70px;
+    width: auto;
+}
+
 .nav-link {
     color: rgba(255, 231, 223, 0.8) !important;
     transition: color 0.2s;
