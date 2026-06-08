@@ -291,3 +291,11 @@ document.getElementById('saveIngredientPerso').addEventListener('click', async f
         alert('Erreur réseau. Réessayez.');
     }
 });
+
+/* Gestion du nombre de personnes */
+const input    = document.getElementById('nb_personnes');
+const btnPlus  = document.getElementById('btn-plus-pers');
+const btnMoins = document.getElementById('btn-moins-pers');
+document.getElementById('nb_personnes').value = recipe.meta.nb_personnes || 4;
+btnPlus.addEventListener('click',  () => { if (input.value < 99) input.value++; });
+btnMoins.addEventListener('click', () => { if (input.value > 1)  input.value--; });
