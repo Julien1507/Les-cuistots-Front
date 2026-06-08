@@ -10,6 +10,7 @@ Les Cuistots / Flavoria
 :root {
     --couleur-principale: #F5853F;
     --couleur-secondaire: #7C3626;
+    --couleur-ternaire: #4E2218;
     --couleur-police: #ffe7df;
     --bg-clair: #fff8f4;
     --texte-sombre: #2a1a10;
@@ -39,7 +40,7 @@ main {
 /* ---- NAVBAR ---- */
 
 header .navbar {
-    background-color: var(--couleur-secondaire) !important;
+    background-color: var(--couleur-ternaire) !important;
     min-height: 70px;
     box-shadow: 0 1px 8px hsla(23, 46%, 11%, 0.2);
 }
@@ -233,7 +234,7 @@ header .navbar-nav {
 
 /* ---- FOOTER ---- */
 footer {
-    background-color: var(--couleur-secondaire) !important;
+    background-color: var(--couleur-ternaire) !important;
 }
 
 footer h6 {
