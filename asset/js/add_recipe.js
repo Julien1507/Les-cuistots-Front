@@ -49,7 +49,7 @@ document.querySelectorAll('#diff-group .diff-btn').forEach(btn => {
 });
 
 if (!token) {
-    window.location.href = 'login.php';
+    window.location.href = `login.html`;
 } else {
     form.addEventListener('submit', async function (event) {
         event.preventDefault();
