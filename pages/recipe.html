@@ -48,6 +48,20 @@
                 <!-- Rempli dynamiquement par recipe.js -->
             </ul>
 
+            <!-- Widget portions -->
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="fw-medium">Portions :</span>
+                <div class="input-group" style="width: auto;">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="portions-moins">−</button>
+                    <span class="form-control form-control-sm text-center fw-bold" id="portions-actuel" style="min-width:48px; max-width:48px; pointer-events:none; border-left:0; border-right:0;">
+                        4
+                    </span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="portions-plus">+</button>
+                </div>
+                <span class="text-muted small" id="portions-label">recette de base</span>
+            </div>
+
+
             <!-- Étapes -->
             <h2 class="mb-3">Étapes de préparation</h2>
             <ol id="steps-list" class="mb-4">

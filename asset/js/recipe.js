@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       } else {
         imgEl.src = '../asset/images/recettes/default.png';
       }
-      imgEl.alt = titre; // toujours renseigner l'alt avec le titre de la recette
+      imgEl.alt = titre;
     }
 
     // Description
@@ -61,13 +61,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       .join(' ') || meta.auteur_pseudo || '';
     setText('author', auteurNom ? 'Par ' + auteurNom : '');
 
-    // Nutriscore — on masque la ligne si vide
+    // Nutriscore
     afficherMeta('nutriscore', meta.nutriscore ? 'Nutriscore : ' + meta.nutriscore : '');
 
-    // Métadonnées — on masque les lignes vides
+    // Métadonnées
     afficherSpan('prep-time',      meta.temps_realisation_min ? meta.temps_realisation_min + ' min' : '');
-    afficherSpan('cuisine-origin', meta.nom_cuisine  || '');
-    afficherSpan('difficulty',     meta.difficulte   || '');
+    afficherSpan('cuisine-origin', meta.nom_cuisine   || '');
+    afficherSpan('difficulty',     meta.difficulte    || '');
     afficherSpan('category',       meta.nom_categorie || '');
 
     // Ingrédients
@@ -77,11 +77,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         ingEl.innerHTML = '<li>Aucun ingrédient renseigné.</li>';
       } else {
         ingEl.innerHTML = ingredients.map(i => {
-          const quantite = i.quantite ? ' — ' + parseFloat(i.quantite) + (i.unite ? ' ' + i.unite : '') : '';
-          return '<li>' + i.nom_ingredient + quantite + '</li>';
+          const q     = parseFloat(i.quantite) || 0;
+          const unite = i.unite ? ' ' + i.unite : '';
+          return `<li data-quantite-base="${q}">
+            <span data-role="quantite">${q || ''}</span>${unite}
+            ${i.nom_ingredient}
+          </li>`;
         }).join('');
       }
     }
+
+    // Initialiser le widget portions après avoir rempli la liste
+    window.initPortions(meta.nb_personnes || 4);
 
     // Étapes
     const stepsEl = document.getElementById('steps-list');
@@ -104,9 +111,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.error(err);
   }
 
+  // --- Listeners portions (ici car le DOM est garanti prêt) ---
+  const btnMoins = document.getElementById('portions-moins');
+  const btnPlus  = document.getElementById('portions-plus');
+
+  if (btnMoins) {
+    btnMoins.addEventListener('click', () => {
+      if (portionsActuel > 1) { portionsActuel--; render(); }
+    });
+  }
+  if (btnPlus) {
+    btnPlus.addEventListener('click', () => {
+      portionsActuel++; render();
+    });
+  }
+
 });
 
-// --- Fonctions utilitaires ---
+// =====================================================
+// Fonctions utilitaires DOM
+// =====================================================
 
 function setText(id, valeur) {
   const el = document.getElementById(id);
@@ -144,4 +168,51 @@ function afficherErreur(message) {
   if (section) {
     section.innerHTML = '<div class="container py-5"><p class="text-danger">' + message + '</p></div>';
   }
+}
+
+// =====================================================
+// Gestion des portions
+// (variables et fonctions en portée globale pour que
+//  initPortions soit accessible depuis n'importe où)
+// =====================================================
+
+let portionsBase   = 4;
+let portionsActuel = 4;
+
+window.initPortions = function(base) {
+  portionsBase   = parseInt(base) || 4;
+  portionsActuel = portionsBase;
+  render();
+};
+
+function render() {
+  const ratio    = portionsActuel / portionsBase;
+  const spanActuel = document.getElementById('portions-actuel');
+  const label      = document.getElementById('portions-label');
+  const btnMoins   = document.getElementById('portions-moins');
+
+  if (spanActuel) spanActuel.textContent = portionsActuel;
+
+  if (label) {
+    if (portionsActuel === portionsBase) {
+      label.textContent = 'recette de base';
+    } else {
+      label.textContent = `× ${ratio.toFixed(1).replace('.0', '')} par rapport à la base`;
+    }
+  }
+
+  // Recalculer les quantités affichées
+  document.querySelectorAll('[data-quantite-base]').forEach(el => {
+    const base = parseFloat(el.dataset.quantiteBase) || 0;
+    const span = el.querySelector('[data-role="quantite"]');
+    if (span) span.textContent = formater(base * ratio);
+  });
+
+  if (btnMoins) btnMoins.disabled = portionsActuel <= 1;
+}
+
+function formater(n) {
+  if (n === 0) return '0';
+  if (Number.isInteger(n)) return String(n);
+  return n % 1 < 0.05 ? Math.round(n).toString() : n.toFixed(1);
 }
