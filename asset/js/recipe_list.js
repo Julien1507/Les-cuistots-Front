@@ -91,12 +91,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (recipes.length === 0) {
             results.innerHTML = '';
-            feedback.textContent = 'Aucune recette trouvee.';
+            feedback.textContent = 'Aucune recette trouvée.';
             return;
         }
 
         results.innerHTML = recipes.map(recipeCard).join('');
-        feedback.textContent = recipes.length + ' recette(s) trouvee(s).';
+        feedback.textContent = recipes.length + ' recette(s) trouvée(s).';
         mettreAJourCoeurs();
     }
 

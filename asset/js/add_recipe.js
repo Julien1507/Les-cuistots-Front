@@ -110,7 +110,11 @@ fetch(`${API_URL}/get_categories.php`)
 // On stocke la liste dans une variable pour la réutiliser à chaque clic sur "Ajouter un ingrédient"
 let ingredientsList = [];
 
-fetch(`${API_URL}/get_ingredients.php`)
+fetch(`${API_URL}/get_ingredients.php`, {
+    headers: {
+        'Authorization': `Bearer ${token}`
+    }
+})
     .then(res => res.json())
     .then(ingredients => {
         ingredientsList = ingredients;
@@ -222,3 +226,73 @@ function resetImageZone() {
 }
 
 attachImageListener(); // premier appel au chargement de la page
+
+// --- Ingrédient personnalisé ---
+
+// Afficher le bouton uniquement si connecté
+if (token) {
+    document.getElementById('openModalIngredientPerso').style.display = 'inline-block';
+}
+
+// Sauvegarder l'ingrédient personnalisé
+document.getElementById('saveIngredientPerso').addEventListener('click', async function () {
+    console.log('clic sur sauvegarder');
+    const nom = document.getElementById('perso-nom').value.trim();
+
+    if (!nom) {
+        alert('Le nom de l\'ingrédient est obligatoire.');
+        return;
+    }
+
+    const payload = {
+        nom_ingredient:        nom,
+        unite_default:         document.getElementById('perso-unite').value.trim() || null,
+        energie_kcal_100g:     document.getElementById('perso-kcal').value        || null,
+        matieres_grasses_100g: document.getElementById('perso-mg').value          || null,
+        glucides_100g:         document.getElementById('perso-glucides').value     || null,
+        fibres_100g:           document.getElementById('perso-fibres').value       || null,
+        proteines_100g:        document.getElementById('perso-proteines').value    || null,
+        sel_100g:              document.getElementById('perso-sel').value          || null,
+    };
+
+    try {
+        const response = await fetch(`${API_URL}/create_ingredient_perso.php`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            alert(data.message || 'Erreur lors de la création de l\'ingrédient.');
+            return;
+        }
+
+        // Ajouter le nouvel ingrédient à la liste en mémoire
+        ingredientsList.push({
+            id_ingredient:  data.id_ingredient,
+            nom_ingredient: nom,
+            unite_default:  payload.unite_default,
+        });
+
+        // Fermer la modal et vider les champs
+        document.querySelector('#modalIngredientPerso [data-bs-dismiss="modal"]').click();
+        document.getElementById('perso-nom').value     = '';
+        document.getElementById('perso-unite').value   = '';
+        document.getElementById('perso-kcal').value    = '';
+        document.getElementById('perso-mg').value      = '';
+        document.getElementById('perso-glucides').value = '';
+        document.getElementById('perso-fibres').value  = '';
+        document.getElementById('perso-proteines').value = '';
+        document.getElementById('perso-sel').value     = '';
+
+        alert(`Ingrédient "${nom}" créé avec succès ! Vous pouvez maintenant l'ajouter à votre recette.`);
+
+    } catch (error) {
+        alert('Erreur réseau. Réessayez.');
+    }
+});
