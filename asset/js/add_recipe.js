@@ -236,7 +236,6 @@ if (token) {
 
 // Sauvegarder l'ingrédient personnalisé
 document.getElementById('saveIngredientPerso').addEventListener('click', async function () {
-    console.log('clic sur sauvegarder');
     const nom = document.getElementById('perso-nom').value.trim();
 
     if (!nom) {
@@ -246,13 +245,14 @@ document.getElementById('saveIngredientPerso').addEventListener('click', async f
 
     const payload = {
         nom_ingredient:        nom,
-        unite_default:         document.getElementById('perso-unite').value.trim() || null,
+        unite_default:         document.getElementById('perso-unite').value || null,
         energie_kcal_100g:     document.getElementById('perso-kcal').value        || null,
         matieres_grasses_100g: document.getElementById('perso-mg').value          || null,
         glucides_100g:         document.getElementById('perso-glucides').value     || null,
         fibres_100g:           document.getElementById('perso-fibres').value       || null,
         proteines_100g:        document.getElementById('perso-proteines').value    || null,
         sel_100g:              document.getElementById('perso-sel').value          || null,
+        sodium_100g:           document.getElementById('perso-sodium').value       || null,
     };
 
     try {
@@ -289,7 +289,7 @@ document.getElementById('saveIngredientPerso').addEventListener('click', async f
         document.getElementById('perso-fibres').value  = '';
         document.getElementById('perso-proteines').value = '';
         document.getElementById('perso-sel').value     = '';
-
+        document.getElementById('perso-sodium').value  = '';
         alert(`Ingrédient "${nom}" créé avec succès ! Vous pouvez maintenant l'ajouter à votre recette.`);
 
     } catch (error) {

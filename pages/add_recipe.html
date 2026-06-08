@@ -123,7 +123,21 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Unité par défaut</label>
-                    <input type="text" class="form-control" id="perso-unite" placeholder="Ex : grammes, ml...">
+                    <select class="form-select" id="perso-unite">
+                        <option value="">-- Choisir --</option>
+                        <option value="g">Grammes (g)</option>
+                        <option value="kg">Kilogrammes (kg)</option>
+                        <option value="ml">Millilitres (ml)</option>
+                        <option value="cl">Centilitres (cl)</option>
+                        <option value="l">Litres (l)</option>
+                        <option value="c. à soupe">Cuillère à soupe</option>
+                        <option value="c. à café">Cuillère à café</option>
+                        <option value="pincée">Pincée</option>
+                        <option value="unité">Unité</option>
+                        <option value="tranche">Tranche</option>
+                        <option value="feuille">Feuille</option>
+                        <option value="branche">Branche</option>
+                    </select>
                 </div>
                 <p class="text-muted small mb-2">Valeurs nutritionnelles pour 100g (optionnel)</p>
                 <div class="row g-2">
@@ -150,6 +164,10 @@
                     <div class="col-6">
                         <label class="form-label small">Sel (g)</label>
                         <input type="number" class="form-control form-control-sm" id="perso-sel" min="0" step="0.01">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small">Sodium (g)</label>
+                        <input type="number" class="form-control form-control-sm" id="perso-sodium" min="0" step="0.01">
                     </div>
                 </div>
             </div>
