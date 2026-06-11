@@ -16,8 +16,23 @@ async function register(event) {
     const data = await response.json();
 
     if (data.success) {
-        window.location.href = 'login.php';
+        window.location.href = 'login.html';
     } else {
         document.getElementById('erreur').innerText = data.message;
     }
 }
+
+
+/* checkbox afficher mdp */
+const passwordInput = document.getElementById('mdp');
+const toggleButton = document.getElementById('togglePassword');
+
+toggleButton.addEventListener('click', () => {
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleButton.textContent = 'Masquer';
+    } else {
+        passwordInput.type = 'password';
+        toggleButton.textContent = 'Afficher';
+    }
+});

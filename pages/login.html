@@ -5,32 +5,31 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Login</title>
     <link rel="stylesheet" href="../asset/css/global.css">
+    <link rel="stylesheet" href="../asset/css/login.css">    
 </head>
 <body>
 <div id="header-placeholder"></div>
 
     <main>
-        <!-- Formulaire de connexion -->
-        <section class="container">
-            <h1>Me connecter</h1>
-            <div class="mb-3">
-                <label for="email" class="form-label">Email :</label>
-                <div class="input-group">
-                    <span class="input-group-text" id="basic-addon1">@</span>
-                    <input type="email" name="email" id="email" placeholder="Email" class="form-control">
-                </div>
-            </div>
-            <div class="mb-3">
-                <label for="mdp" class="form-label">Mot de passe :</label>
-                <div class="input-group">
-                    <input type="password" name="mdp" id="mdp" placeholder="Mot de passe" class="form-control">
-                </div>
-                <span class="form-text">Texte d'aide</span>
-            </div>
-            <button type="submit" class="btn btn-primary" onclick="login()">Me connecter</button>
+        <section class="login" id="login">
+    <div class="wrapper">
+        <h1>Me connecter</h1>
 
-            <p id="resultat"></p>
-        </section>
+    <form onsubmit="event.preventDefault(); login();">
+        <div>
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" placeholder="Votre email" required>
+        </div>
+
+        <div class="password-container">
+            <label for="mdp">Mot de passe</label>
+            <input type="password" name="mdp" id="mdp" placeholder="Votre mot de passe" required>
+            <button type="button" id="togglePassword">Afficher</button>
+        </div>
+
+        <input type="submit" value="Me connecter">
+    </form>
+</section>
     </main>
 
 <div id="footer-placeholder"></div>
