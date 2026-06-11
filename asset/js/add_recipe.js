@@ -216,6 +216,9 @@ function attachImageListener() {
     });
 }
 
+
+//Réinitialise la zone d'upload d'image.
+//Supprime l'aperçu actuel et recrée le champ de sélection.
 function resetImageZone() {
     const zone = document.querySelector('.img-upload-zone');
     zone.innerHTML = `
