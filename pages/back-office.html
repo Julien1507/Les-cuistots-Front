@@ -1,79 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Back office</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Back-office — Les Cuistots</title>
     <link rel="stylesheet" href="../asset/css/global.css">
 </head>
 <body>
 <div id="header-placeholder"></div>
 
-	<main>
-        <!--* Navigation -->
-		<section class="" id="">
-			<div class="container-fluid">
-				<div class="wrapper">
-					<nav>
-						<ul>
-							<li><a href="#dashboard">Tableau de bord</a></li>
-							<li><a href="#recipes">Gestion des recettes</a></li>
-                            <li><a href="#blog">Gestion du blog</a></li>
-							<li><a href="#users">Gestion des utilisateurs</a></li>
-						</ul>
-					</nav>
-				</div>
-			</div>
-		</section>
-        <!--* Dashboard -->
-        <section class="" id="dashboard">
-            <div class="container-fluid"></div>
-                <div class="wrapper">
-                    <h1>Tableau de bord</h1>
-                    <p>Bienvenue dans le back office de votre site de recettes ! Ici, vous pouvez gérer vos recettes, vos articles de blog, et vos utilisateurs. Utilisez la navigation ci-dessus pour accéder aux différentes sections du back office.</p>
-                    <h2>Statistiques</h2>
+<main class="container py-4">
 
-                </div>
-            </div>
-        </section>
-        <!--* Gestion des recettes -->
-        <section class="" id="recipes">
-            <div class="container-fluid"></div>
-                <div class="wrapper">
-                    <h1>Gestion des recettes</h1>
-                    <p>Dans cette section, vous pouvez ajouter, modifier, ou supprimer des recettes. Cliquez sur le bouton ci-dessous pour ajouter une nouvelle recette.</p>
-                    <a href="" class="btn">Ajouter une recette</a>
-                </div>
-            </div>
-        </section>
-        <!--* Gestion du blog -->
-        <section class="" id="blog">
-            <div class="container-fluid"></div>
-                <div class="wrapper">
-                    <h1>Gestion du blog</h1>
-                    <p>Dans cette section, vous pouvez ajouter, modifier, ou supprimer des articles de blog. Cliquez sur le bouton ci-dessous pour ajouter un nouvel article.</p>
-                    <a href="" class="btn">Ajouter un article de blog</a>
-                </div>
-            </div>
-        </section>
-        <!--* Gestion des utilisateurs -->
-        <section class="" id="users">
-            <div class="container-fluid"></div>
-                <div class="wrapper">
-                    <h1>Gestion des utilisateurs</h1>
-                    <p>Dans cette section, vous pouvez gérer les comptes utilisateurs de votre site. Cliquez sur le bouton ci-dessous pour ajouter un nouvel utilisateur.</p>
-                    <a href="" class="btn">Ajouter un utilisateur</a>
-                </div>
-            </div>
-        </section>
+    <!-- Navigation admin -->
+    <nav class="mb-4">
+        <ul class="nav nav-pills gap-2">
+            <li class="nav-item"><a class="nav-link active" href="back-office.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="admin-users.html">Utilisateurs</a></li>
+            <li class="nav-item"><a class="nav-link" href="admin-recipes.html">Recettes</a></li>
+        </ul>
+    </nav>
 
-	</main>
+    <h1 class="mb-4">Tableau de bord</h1>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-5">
+        <div class="col-md-6">
+            <div class="card text-center p-3">
+                <div class="fs-1 fw-bold" id="stat-recettes">—</div>
+                <div class="text-muted">Recettes</div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card text-center p-3">
+                <div class="fs-1 fw-bold" id="stat-utilisateurs">—</div>
+                <div class="text-muted">Utilisateurs</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dernières recettes -->
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 mb-0">Dernières recettes ajoutées</h2>
+            <a href="admin-recipes.html" class="btn btn-sm btn-outline-primary">Voir tout</a>
+        </div>
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Titre</th>
+                    <th>Auteur</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="tbody-recettes">
+                <tr><td colspan="4" class="text-center">Chargement...</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Derniers utilisateurs -->
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 mb-0">Derniers utilisateurs inscrits</h2>
+            <a href="admin-users.html" class="btn btn-sm btn-outline-primary">Voir tout</a>
+        </div>
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Pseudo</th>
+                    <th>Email</th>
+                    <th>Inscription</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody id="tbody-utilisateurs">
+                <tr><td colspan="5" class="text-center">Chargement...</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
 
 <div id="footer-placeholder"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../asset/js/config.js"></script>
 <script src="../asset/js/components.js"></script>
 <script src="../asset/js/logout.js"></script>
-<script src="../asset/js/login.js"></script>
 <script src="../asset/js/nav.js"></script>
+<script src="../asset/js/back-office.js"></script>
 </body>
 </html>
