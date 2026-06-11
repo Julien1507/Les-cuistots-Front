@@ -128,11 +128,12 @@ document.getElementById('addIngredient').addEventListener('click', function () {
     const container = document.getElementById('ingredients-container');
 
     // On construit les <option> à partir de la liste chargée au démarrage
-    const options = ingredientsList.map(ing =>
-        `<option value="${ing.id_ingredient}" data-unite="${ing.unite_default}">
-            ${ing.nom_ingredient}
-        </option>`
-    ).join('');
+    const options = ingredientsList.map(ing => {
+        const label = ing.id_utilisateur
+            ? `${ing.nom_ingredient} (perso)`
+            : ing.nom_ingredient;
+        return `<option value="${ing.id_ingredient}" data-unite="${ing.unite_default || ''}">${label}</option>`;
+    }).join('');
 
     // On ajoute un nouveau bloc ingrédient avec un <select> à la place du champ texte libre
     container.insertAdjacentHTML('beforeend', `
@@ -277,6 +278,16 @@ document.getElementById('saveIngredientPerso').addEventListener('click', async f
             id_ingredient:  data.id_ingredient,
             nom_ingredient: nom,
             unite_default:  payload.unite_default,
+        });
+
+        // Ajouter la nouvelle option à tous les selects déjà présents
+        const newOption = document.createElement('option');
+        newOption.value = data.id_ingredient;
+        newOption.dataset.unite = payload.unite_default || '';
+        newOption.textContent = `${nom} (perso)`;
+
+        document.querySelectorAll('#ingredients-container select[name="ingredient_id[]"]').forEach(select => {
+            select.appendChild(newOption.cloneNode(true));
         });
 
         // Fermer la modal et vider les champs

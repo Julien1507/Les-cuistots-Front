@@ -32,6 +32,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const data        = payload.recipe;
     const meta        = data.meta || data;
     const ingredients = data.ingredients || [];
+    // Stocker les ingrédients avec leurs données nutritionnelles
+    window._recipeIngredients   = ingredients;
+    window._recipePortionsBase  = meta.nb_personnes || 4;
     const steps       = data.steps      || [];
 
     // --- 6. Remplir les champs ---
@@ -209,10 +212,83 @@ function render() {
   });
 
   if (btnMoins) btnMoins.disabled = portionsActuel <= 1;
+
+  // ← ligne ajoutée : recalculer la nutrition à chaque changement de portions
+  calculerEtAfficherNutrition(portionsActuel);
 }
 
 function formater(n) {
   if (n === 0) return '0';
   if (Number.isInteger(n)) return String(n);
   return n % 1 < 0.05 ? Math.round(n).toString() : n.toFixed(1);
+}
+
+function calculerEtAfficherNutrition(portions) {
+    const ingredients  = window._recipeIngredients  || [];
+    const portionsBase = window._recipePortionsBase || 4;
+
+    // Les unités pour lesquelles on peut calculer (basées sur 100g ou 100ml)
+    const unitesGrammes = ['g', 'kg', 'ml', 'cl', 'l'];
+
+    let totaux = {
+        kcal: 0, mg: 0, gluc: 0, fibres: 0, prot: 0, sel: 0
+    };
+    let auMoinsUnCalculable = false;
+
+    ingredients.forEach(ing => {
+        const unite = (ing.unite || '').toLowerCase();
+        if (!unitesGrammes.includes(unite)) return; // on ignore les unités non calculables
+
+        // Convertir la quantité en grammes
+        let qBase = parseFloat(ing.quantite) || 0;
+        if (unite === 'kg') qBase *= 1000;
+        if (unite === 'cl') qBase *= 10;   // 1 cl ≈ 10 ml (eau), approximation
+        if (unite === 'l')  qBase *= 1000;
+        // g et ml restent tels quels
+
+        // Ajuster selon les portions actuelles vs portions de base
+        const q = qBase * (portions / portionsBase);
+
+        // Calcul : valeur_pour_100g * quantite_en_g / 100
+        const calc = (valeur100g) => {
+            if (valeur100g === null || valeur100g === undefined) return 0;
+            return parseFloat(valeur100g) * q / 100;
+        };
+
+        totaux.kcal   += calc(ing.energie_kcal_100g);
+        totaux.mg     += calc(ing.matieres_grasses_100g);
+        totaux.gluc   += calc(ing.glucides_100g);
+        totaux.fibres += calc(ing.fibres_100g);
+        totaux.prot   += calc(ing.proteines_100g);
+        totaux.sel    += calc(ing.sel_100g);
+        auMoinsUnCalculable = true;
+    });
+
+    // Afficher le bloc seulement s'il y a au moins un ingrédient calculable
+    const bloc = document.getElementById('nutrition-block');
+    if (!bloc) return;
+    bloc.style.display = auMoinsUnCalculable ? '' : 'none';
+
+    // Mettre à jour le label
+    const label = document.getElementById('nutrition-label');
+    if (label) label.textContent = `pour ${portions} personne${portions > 1 ? 's' : ''}`;
+
+    // Helper pour formater les chiffres
+    const fmt = (val, unite) => val > 0 ? val.toFixed(1) + ' ' + unite : '—';
+
+    // Totaux (pour toute la recette, portions actuelles)
+    document.getElementById('nut-kcal-total').textContent   = fmt(totaux.kcal,   'kcal');
+    document.getElementById('nut-mg-total').textContent     = fmt(totaux.mg,     'g');
+    document.getElementById('nut-gluc-total').textContent   = fmt(totaux.gluc,   'g');
+    document.getElementById('nut-fibres-total').textContent = fmt(totaux.fibres, 'g');
+    document.getElementById('nut-prot-total').textContent   = fmt(totaux.prot,   'g');
+    document.getElementById('nut-sel-total').textContent    = fmt(totaux.sel,    'g');
+
+    // Par personne
+    document.getElementById('nut-kcal-portion').textContent   = fmt(totaux.kcal   / portions, 'kcal');
+    document.getElementById('nut-mg-portion').textContent     = fmt(totaux.mg     / portions, 'g');
+    document.getElementById('nut-gluc-portion').textContent   = fmt(totaux.gluc   / portions, 'g');
+    document.getElementById('nut-fibres-portion').textContent = fmt(totaux.fibres / portions, 'g');
+    document.getElementById('nut-prot-portion').textContent   = fmt(totaux.prot   / portions, 'g');
+    document.getElementById('nut-sel-portion').textContent    = fmt(totaux.sel    / portions, 'g');
 }

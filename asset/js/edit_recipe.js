@@ -101,11 +101,12 @@ Promise.all([
 function ajouterBlocIngredient(selectedId = null, quantite = '', unite = '') {
     const container = document.getElementById('ingredients-container');
 
-    const options = ingredientsList.map(ing =>
-        `<option value="${ing.id_ingredient}" data-unite="${ing.unite_default || ''}" ${parseInt(selectedId) === ing.id_ingredient ? 'selected' : ''}>
-            ${ing.nom_ingredient}
-        </option>`
-    ).join('');
+    const options = ingredientsList.map(ing => {
+        const label = ing.id_utilisateur
+            ? `${ing.nom_ingredient} (perso)`
+            : ing.nom_ingredient;
+        return `<option value="${ing.id_ingredient}" data-unite="${ing.unite_default || ''}" ${parseInt(selectedId) === ing.id_ingredient ? 'selected' : ''}>${label}</option>`;
+    }).join('');
 
     container.insertAdjacentHTML('beforeend', `
         <div class="ingredient-bloc d-flex gap-2 mb-2 align-items-center">
@@ -261,6 +262,16 @@ document.getElementById('saveIngredientPerso').addEventListener('click', async f
             id_ingredient:  data.id_ingredient,
             nom_ingredient: nom,
             unite_default:  payload.unite_default,
+        });
+
+        // Ajouter la nouvelle option à tous les selects déjà présents
+        const newOption = document.createElement('option');
+        newOption.value = data.id_ingredient;
+        newOption.dataset.unite = payload.unite_default || '';
+        newOption.textContent = `${nom} (perso)`;
+
+        document.querySelectorAll('#ingredients-container select[name="ingredient_id[]"]').forEach(select => {
+            select.appendChild(newOption.cloneNode(true));
         });
 
         document.querySelector('#modalIngredientPerso [data-bs-dismiss="modal"]').click();
