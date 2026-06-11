@@ -2,7 +2,7 @@ async function chargerDernieresRecettes() {
     const grille = document.getElementById('grille-recettes');
 
     try {
-        const response = await fetch(`${API_URL}/last_recipe.php?limite=4`);
+        const response = await fetch(`${API_URL}/last_recipe.php?limite=9`);
         const data = await response.json();
 
         if (!data.success || !Array.isArray(data.recettes) || data.recettes.length === 0) {

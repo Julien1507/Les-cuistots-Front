@@ -18,7 +18,13 @@ if (!recipeId) {
 
 const cancelLink = document.getElementById('cancel-link');
 if (cancelLink) {
-    cancelLink.href = `recipe.html?id=${recipeId}`;
+    // Si on vient du back-office, le lien retour pointe vers admin-recipes
+    if (params.get('from') === 'admin') {
+        cancelLink.href = 'admin-recipes.html';
+        cancelLink.textContent = '← Retour à la gestion des recettes';
+    } else {
+        cancelLink.href = `recipe.html?id=${recipeId}`;
+    }
 }
 
 document.getElementById('id_recette').value = recipeId;
@@ -206,7 +212,11 @@ form.addEventListener('submit', async function (e) {
             return;
         }
 
-        window.location.href = `${FRONT_URL_PAGES}/recipe.html?id=${data.id_recette}`;
+        if (params.get('from') === 'admin') {
+            window.location.href = 'admin-recipes.html';
+        } else {
+            window.location.href = `${FRONT_URL_PAGES}/recipe.html?id=${data.id_recette}`;
+}
 
     } catch (err) {
         alert('Erreur réseau. Réessayez.');
