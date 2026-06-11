@@ -61,6 +61,59 @@
                 <span class="text-muted small" id="portions-label">recette de base</span>
             </div>
 
+            <!-- Valeurs nutritionnelles -->
+            <div id="nutrition-block" class="card mb-4" style="display:none;">
+                <div class="card-header fw-semibold">
+                    Valeurs nutritionnelles
+                    <span class="text-muted fw-normal small" id="nutrition-label">pour 4 personnes</span>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-sm mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nutriment</th>
+                                <th class="text-end">Total recette</th>
+                                <th class="text-end">Par personne</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Énergie</td>
+                                <td class="text-end" id="nut-kcal-total">—</td>
+                                <td class="text-end" id="nut-kcal-portion">—</td>
+                            </tr>
+                            <tr>
+                                <td>Matières grasses</td>
+                                <td class="text-end" id="nut-mg-total">—</td>
+                                <td class="text-end" id="nut-mg-portion">—</td>
+                            </tr>
+                            <tr>
+                                <td>Glucides</td>
+                                <td class="text-end" id="nut-gluc-total">—</td>
+                                <td class="text-end" id="nut-gluc-portion">—</td>
+                            </tr>
+                            <tr>
+                                <td>Fibres</td>
+                                <td class="text-end" id="nut-fibres-total">—</td>
+                                <td class="text-end" id="nut-fibres-portion">—</td>
+                            </tr>
+                            <tr>
+                                <td>Protéines</td>
+                                <td class="text-end" id="nut-prot-total">—</td>
+                                <td class="text-end" id="nut-prot-portion">—</td>
+                            </tr>
+                            <tr>
+                                <td>Sel</td>
+                                <td class="text-end" id="nut-sel-total">—</td>
+                                <td class="text-end" id="nut-sel-portion">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer text-muted small">
+                    * Valeurs calculées en grammes pour les ingrédients en grammes/kg/ml uniquement. Les ingrédients en unités (c. à soupe, pincée…) ne sont pas comptabilisés.
+                </div>
+            </div>
 
             <!-- Étapes -->
             <h2 class="mb-3">Étapes de préparation</h2>

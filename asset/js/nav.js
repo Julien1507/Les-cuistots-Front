@@ -1,4 +1,4 @@
-    async function initNav() {
+async function initNav() {
     const navAuth = document.getElementById('nav-auth');
     const token = localStorage.getItem('token');
 
@@ -25,18 +25,26 @@
 
     navAuth.style.visibility = 'visible'; //  on affiche une fois que c'est prêt
 
-function renderLoggedIn(user) {
-    const navAuth = document.getElementById('nav-auth');
-    const pseudo = user.pseudo || user.prenom || 'Mon profil';
-    const adminLink = Number(user.id_type_utilisateur) === 1
-        ? `<li class="nav-item"><a href="back-office.php" class="nav-link text-info">⚙ Admin</a></li>`
-        : '';
+    function renderLoggedIn(user) {
+        const navAuth = document.getElementById('nav-auth');
+        const adminLink = Number(user.id_type_utilisateur) === 1
+            ? `<li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-info" href="#" role="button" data-bs-toggle="dropdown">
+                        Admin
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="back-office.html">Dashboard</a></li>
+                        <li><a class="dropdown-item" href="admin-users.html">Utilisateurs</a></li>
+                        <li><a class="dropdown-item" href="admin-recipes.html">Recettes</a></li>
+                    </ul>
+            </li>`
+            : '';
 
-    navAuth.innerHTML = `
-        <li class="nav-item"><a href="profile.html" class="nav-link">Mon profil</a></li>
-        <li class="nav-item"><a href="#" class="nav-link text-warning" onclick="logout()">Déconnexion</a></li>
-    `;
-}
-
+        navAuth.innerHTML = `
+            ${adminLink}
+            <li class="nav-item"><a href="profile.html" class="nav-link">Mon profil</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-warning" onclick="logout()">Déconnexion</a></li>
+        `;
+    }
 
 }
