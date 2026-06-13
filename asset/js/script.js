@@ -90,7 +90,11 @@ document.addEventListener('recipeReady', function () {
     }
 
     if (!authToken) {
-        disableButton('Connectez-vous pour ajouter cette recette aux favoris.');
+        // Au clic : afficher la modale au lieu d'un message sous le bouton
+        favoriteButton.addEventListener('click', function () {
+            const modal = new bootstrap.Modal(document.getElementById('modal-connexion'));
+            modal.show();
+        });
         return;
     }
 

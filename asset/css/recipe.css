@@ -1,0 +1,353 @@
+/* ============================================================
+   RECIPE.CSS — Styles spécifiques à la fiche détail recette
+   ============================================================ */
+
+
+/* ── HERO ──────────────────────────────────────────────────── */
+
+.recipe-hero {
+    position: relative;
+    height: 300px;
+    border-radius: 16px;
+    overflow: hidden;
+    /* Couleur de fond affichée pendant le chargement de l'image */
+    background-color: var(--couleur-ternaire);
+}
+
+/* L'image couvre tout le hero */
+.recipe-hero-img {
+    position: absolute;
+    inset: 0;           /* raccourci pour top/right/bottom/left: 0 */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* recadre sans déformer */
+}
+
+/* Dégradé sombre dans la partie basse pour que le texte soit lisible */
+.recipe-hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.9) 0%,
+        rgba(0, 0, 0, 0.407) 70%,
+        transparent 100%
+    );
+}
+
+.recipe-hero-overlay h1 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin-bottom: 0.6rem;
+}
+
+
+/* ── BADGES DANS LE HERO ────────────────────────────────────── */
+
+.recipe-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.recipe-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 50px;
+    /* Si le span est vide, afficherSpan() lui met display:none
+       → le badge disparaît sans laisser d'espace */
+}
+
+.recipe-badge-orange {
+    background-color: var(--couleur-principale);
+    color: #fff;
+}
+
+.recipe-badge-light {
+    background-color: rgba(255, 255, 255, 0.20);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.40);
+}
+
+
+/* ── ZONE DESCRIPTION + AUTEUR + FAVORIS ───────────────────── */
+
+.recipe-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.recipe-top-left {
+    flex: 1;
+}
+
+.recipe-description {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--texte-sombre);
+    margin: 0;
+}
+
+.recipe-author {
+    font-size: 0.88rem;
+    color: #888;
+    margin: 0;
+}
+
+/* Bouton favoris — on surcharge le style Bootstrap par défaut */
+.btn-fav {
+    white-space: nowrap;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    padding: 8px 20px;
+    transition: all 0.2s ease;
+}
+
+.btn-fav:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.25);
+}
+
+.fav-feedback {
+    font-size: 0.82rem;
+    color: #888;
+    margin: 0;
+}
+
+
+/* ── DEUX COLONNES ──────────────────────────────────────────── */
+
+.recipe-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;   /* ingrédients | étapes */
+    gap: 3rem;
+    align-items: start;
+}
+
+/* Titre de colonne */
+.recipe-col-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--couleur-secondaire);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--couleur-principale);
+}
+
+
+/* ── LISTE DES INGRÉDIENTS ──────────────────────────────────── */
+
+/*
+    recipe.js génère maintenant :
+    <li data-quantite-base="800">
+        <span class="ing-nom">Agneau (épaule)</span>
+        <span class="ing-qty"><span data-role="quantite">800</span> g</span>
+    </li>
+
+    → Flexbox avec space-between pour nom à gauche, quantité à droite.
+*/
+
+.recipe-ing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.recipe-ing-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #f0e0d6;
+    color: var(--texte-sombre);
+}
+
+.recipe-ing-list li:last-child {
+    border-bottom: none;
+}
+
+/* Nom de l'ingrédient — à gauche */
+.ing-nom {
+    flex: 1;
+}
+
+/* Quantité + unité — à droite, en orange */
+.ing-qty {
+    color: var(--couleur-principale);
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;    /* évite le retour à la ligne sur "2 c. à s." */
+    margin-left: 1rem;
+}
+
+
+/* ── LISTE DES ÉTAPES ───────────────────────────────────────── */
+
+/*
+    recipe.js génère : <li>Description <em>(15 min)</em></li>
+    On retire les puces par défaut et on crée des cercles via CSS counter.
+*/
+
+.recipe-steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step-counter;    /* remet le compteur à 0 */
+}
+
+.recipe-steps-list > li {
+    counter-increment: step-counter;    /* +1 à chaque <li> */
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--texte-sombre);
+}
+
+/* Cercle orange avec le numéro */
+.recipe-steps-list > li::before {
+    content: counter(step-counter);     /* affiche 1, 2, 3... */
+
+    /* Dimensions du cercle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+
+    /* Couleurs */
+    background-color: var(--couleur-principale);
+    color: #fff;
+
+    /* Typographie */
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+
+    /* Empêche le cercle de rétrécir si le texte de l'étape est long */
+    flex-shrink: 0;
+
+    /* Léger décalage vers le bas pour s'aligner avec la première ligne de texte */
+    margin-top: 2px;
+}
+
+/* Durée en italique dans les étapes */
+.recipe-steps-list > li em {
+    color: #999;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+
+/* ── TABLEAU NUTRITIONNEL ───────────────────────────────────── */
+
+#nutrition-block {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;       /* les coins arrondis s'appliquent aux enfants */
+}
+
+/* En-tête : fond brun du projet */
+#nutrition-block .card-header {
+    background-color: var(--couleur-secondaire);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    padding: 1rem 1.25rem;
+    border: none;
+}
+
+#nutrition-block .card-header span {
+    color: var(--couleur-principale) !important;  /* !important pour écraser Bootstrap text-muted */
+}
+
+/* Corps : fond beige clair */
+#nutrition-block .card-body {
+    background-color: var(--bg-clair);
+}
+
+/* Tableau */
+#nutrition-block .table {
+    margin: 0;
+}
+
+/* En-tête du tableau (Nutriment / Total / Par personne) */
+#nutrition-block .table thead th {
+    background-color: #f0e0d6 !important;
+    color: var(--couleur-secondaire);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none;
+    padding: 10px 1.25rem;
+}
+
+/* Lignes impaires : fond beige de la page */
+#nutrition-block .table tbody td {
+    background-color: var(--bg-clair) !important;
+    border-color: #f0e0d6;
+    padding: 10px 1.25rem;
+    font-size: 0.9rem;
+    color: var(--texte-sombre);
+}
+
+/* Lignes paires : beige légèrement plus foncé */
+#nutrition-block .table tbody tr:nth-child(even) td {
+    background-color: #fdeee5 !important;
+}
+
+/* Colonne nom du nutriment */
+#nutrition-block .table tbody tr td:first-child {
+    color: var(--couleur-secondaire);
+    font-weight: 600;
+}
+
+/* Valeurs chiffrées — en orange */
+#nutrition-block .table tbody tr td:not(:first-child) {
+    color: var(--couleur-principale);
+    font-weight: 700;
+    text-align: right;
+}
+
+/* Pied de tableau */
+#nutrition-block .card-footer {
+    background-color: #f0e0d6;
+    border-top: 1px solid #e8cfc3;
+    color: #a07060;
+    font-size: 0.78rem;
+    padding: 0.75rem 1.25rem;
+}
+
+
+/* ── RESPONSIVE : mobile (< 768px) → une seule colonne ─────── */
+
+@media (max-width: 767px) {
+
+    .recipe-hero {
+        height: 220px;
+    }
+
+    .recipe-top-row {
+        flex-direction: column;
+    }
+
+    .recipe-two-col {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}

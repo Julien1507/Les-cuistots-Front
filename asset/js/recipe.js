@@ -83,8 +83,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           const q     = parseFloat(i.quantite) || 0;
           const unite = i.unite ? ' ' + i.unite : '';
           return `<li data-quantite-base="${q}">
-            <span data-role="quantite">${q || ''}</span>${unite}
-            ${i.nom_ingredient}
+            <span class="ing-nom">${i.nom_ingredient}</span>
+            <span class="ing-qty"><span data-role="quantite">${q || ''}</span>${unite}</span>
           </li>`;
         }).join('');
       }
