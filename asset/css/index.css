@@ -39,22 +39,14 @@ INDEX.CSS — Styles spécifiques à la page d'accueil
 }
 
 .btn-hero {
-    background-color: var(--couleur-principale);
-    color: white;
-    border: none;
-    padding: 14px 36px;
-    font-size: 1rem;
-    font-weight: 700;
-    border-radius: 50px;
-    text-decoration: none;
-    transition: background-color 0.2s, transform 0.2s;
-    display: inline-block;
+    padding: 14px 36px !important;
 }
 
 .btn-hero:hover {
-    background-color: #e06f28;
-    color: white;
-    transform: translateY(-2px);
+    background-color: var(--couleur-principale) !important;
+    scale: 1.05;
+    box-shadow: 0 4px 12px var(--couleur-ternaire);
+    transition: all 0.2s ease;
 }
 
 /* ---- SECTIONS ---- */

@@ -13,7 +13,7 @@ document.getElementById('image').addEventListener('change', function () {
         // Remplace le contenu de la zone par l'aperçu
         zone.innerHTML = `
             <img src="${e.target.result}" alt="Aperçu de la recette" class="img-preview-thumb">
-            <button type="button" id="removeImage" class="btn btn-sm btn-outline-danger mt-2">
+            <button type="button" id="removeImage" class="btn btn-outline-danger mt-2">
                 ✕ Supprimer l'image
             </button>
             <input type="file" id="image" name="image" accept="image/*" style="display:none">
@@ -167,6 +167,14 @@ document.getElementById('addIngredient').addEventListener('click', function () {
     attacherAutocomplete(lastBloc);
 });
 
+// --- Supprime les accents d'une chaîne pour une comparaison insensible aux diacritiques ---
+function normaliser(str) {
+    return str
+        .toLowerCase()
+        .normalize('NFD')               // décompose "â" → "a" + diacritique
+        .replace(/[\u0300-\u036f]/g, ''); // supprime les diacritiques
+}
+
 function attacherAutocomplete(bloc) {
     const searchInput = bloc.querySelector('.ingredient-search');
     const hiddenInput = bloc.querySelector('input[name="ingredient_id[]"]');
@@ -174,7 +182,7 @@ function attacherAutocomplete(bloc) {
     const uniteSpan   = bloc.querySelector('.ingredient-unite');
 
     searchInput.addEventListener('input', function () {
-        const terme = this.value.trim().toLowerCase();
+        const terme = normaliser(this.value.trim());
         liste.innerHTML = '';
         hiddenInput.value = '';         // reset la sélection si on retape
         uniteSpan.textContent = 'N/A';
@@ -185,7 +193,7 @@ function attacherAutocomplete(bloc) {
         }
 
         const resultats = ingredientsList.filter(ing =>
-            ing.nom_ingredient.toLowerCase().includes(terme)
+            normaliser(ing.nom_ingredient).includes(terme)
         );
 
         if (resultats.length === 0) {
@@ -256,7 +264,7 @@ function attachImageListener() {
         reader.onload = function (e) {
             zone.innerHTML = `
                 <img src="${e.target.result}" alt="Aperçu" class="img-preview-thumb">
-                <button type="button" id="removeImage" class="btn btn-sm btn-outline-danger mt-2">
+                <button type="button" id="removeImage" class="btn btn-outline-danger mt-2">
                     ✕ Supprimer l'image
                 </button>
                 <input type="file" id="image" name="image" accept="image/*" style="display:none">

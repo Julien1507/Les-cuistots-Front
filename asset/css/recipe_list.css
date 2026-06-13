@@ -29,21 +29,6 @@ RECIPE_LIST.CSS — Styles spécifiques à la liste des recettes
     box-shadow: none;
 }
 
-.search-bar-wrapper .btn-search {
-    background-color: var(--couleur-principale);
-    color: white;
-    border: none;
-    border-radius: 0 50px 50px 0;
-    padding: 12px 28px;
-    font-weight: 700;
-    transition: background-color 0.2s;
-    cursor: pointer;
-}
-
-.search-bar-wrapper .btn-search:hover {
-    background-color: var(--couleur-secondaire);
-}
-
 /* ---- SECTION RÉSULTATS ---- */
 .section-recettes {
     padding: 50px 0 70px;
@@ -73,47 +58,4 @@ RECIPE_LIST.CSS — Styles spécifiques à la liste des recettes
 .no-results p {
     font-family: 'Playfair Display', serif;
     font-size: 1.2rem;
-}
-
-.btn-orange {
-    color: var(--bg-clair) !important;
-}
-
-.btn-container {
-    background-color: var(--couleur-principale);
-    border-radius: 50px;
-    border: 1px solid var(--couleur-principale);
-    transition: all 0.2s ease;
-    
-}
-
-.btn-container:hover {
-    color: var(--bg-clair);
-    border: 1px solid var(--couleur-principale);
-    transform: translateY(-4px);
-    box-shadow: 0 4px 8px rgba(124, 54, 38, 0.2);
-    transition: all 0.2s ease;
-}
-
-
-.btn-primary {
-    background-color: var(--couleur-principale) !important;
-    color: white;
-    border: 1px solid var(--couleur-principale) !important;
-    border-radius: 50px;
-    padding: 8px 0;
-    font-weight: 700;
-    font-size: 0.85rem;
-    margin-top: 0.8rem;
-    transition: background-color 0.2s, color 0.2s;
-    text-decoration: none;
-    transition:all 0.2s ease;
-}
-
-.btn-primary:hover {
-    color: white;
-    border: 1px solid var(--couleur-principale) !important;
-    transform: translateY(-4px);
-    box-shadow: 0 4px 8px rgba(124, 54, 38, 0.2);
-    transition: all 0.2s ease;
 }

@@ -115,8 +115,8 @@ async function loadMesRecettes() {
                     <h5 class="card-title mb-1">${recipe.titre}</h5>
                     <small class="text-muted">${recipe.nom_categorie ?? ''} · ${recipe.nom_cuisine ?? ''} · ${recipe.temps_realisation_min ?? '?'} min</small>
                 </div>
-                <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-sm btn-outline-primary">Voir</a>
-                <a href="edit_recipe.html?id=${recipe.id_recette}" class="btn btn-sm btn-outline-primary">Modifier</a>
+                <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-outline-primary">Voir</a>
+                <a href="edit_recipe.html?id=${recipe.id_recette}" class="btn btn-outline-primary">Modifier</a>
             </div>
         </div>
     `).join('');
@@ -178,9 +178,9 @@ async function loadMesFavoris() {
                         </small>
                     </div>
                     <div class="d-flex gap-2">
-                        <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-sm btn-outline-danger">Voir</a>
+                        <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-primary">Voir</a>
                         <button
-                            class="btn btn-sm btn-danger btn-supprimer-favori"
+                            class="btn btn-danger js-supprimer-favori"
                             data-id="${recipe.id_recette}"
                         >✕</button>
                     </div>
@@ -189,7 +189,7 @@ async function loadMesFavoris() {
         `).join('');
 
         // Écouter les clics sur les boutons supprimer
-        container.querySelectorAll('.btn-supprimer-favori').forEach(btn => {
+        container.querySelectorAll('.js-supprimer-favori').forEach(btn => {
             btn.addEventListener('click', async function () {
                 const idRecette = Number(this.dataset.id);
                 try {

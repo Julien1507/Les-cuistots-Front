@@ -50,8 +50,8 @@ function afficherRecettes(recipes) {
                 <td>${date}</td>
                 <td>
                     <a href="edit_recipe.html?id=${r.id_recette}&from=admin"
-                        class="btn btn-sm btn-outline-primary me-1">Modifier</a>
-                    <button class="btn btn-sm btn-outline-danger"
+                        class="btn btn-outline-primary me-1">Modifier</a>
+                    <button class="btn btn-outline-danger"
                         onclick="supprimerRecette(${r.id_recette})">Supprimer</button>
                 </td>
             </tr>

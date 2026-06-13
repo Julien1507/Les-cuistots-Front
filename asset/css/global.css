@@ -14,6 +14,7 @@ Les Cuistots / Flavoria
     --couleur-police: #ffe7df;
     --bg-clair: #fff8f4;
     --texte-sombre: #2a1a10;
+    --border-color: #cdc9c6;
 }
 
 /* ---- BASE ---- */
@@ -161,26 +162,6 @@ header .navbar-nav {
     border-radius: 50px;
     font-weight: 700;
     display: inline-block;
-}
-
-.btn-voir {
-    display: block;
-    text-align: center;
-    background-color: transparent;
-    border: 2px solid var(--couleur-principale);
-    color: var(--couleur-principale);
-    border-radius: 50px;
-    padding: 8px 0;
-    font-weight: 700;
-    font-size: 0.85rem;
-    margin-top: 0.8rem;
-    transition: background-color 0.2s, color 0.2s;
-    text-decoration: none;
-}
-
-.btn-voir:hover {
-    background-color: var(--couleur-principale);
-    color: white;
 }
 
 

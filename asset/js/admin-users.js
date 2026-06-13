@@ -54,9 +54,9 @@ function afficherUtilisateurs(users) {
                 <td>${u.nom_type}</td>
                 <td>${statut}</td>
                 <td>
-                    <button class="btn btn-sm btn-outline-primary me-1"
+                    <button class="btn btn-outline-primary me-1"
                         onclick="ouvrirModaleModifier(${u.id_utilisateur})">Modifier</button>
-                    <button class="btn btn-sm btn-outline-danger"
+                    <button class="btn btn-outline-danger"
                         onclick="supprimerUtilisateur(${u.id_utilisateur})">Supprimer</button>
                 </td>
             </tr>

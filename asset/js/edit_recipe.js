@@ -146,6 +146,14 @@ function ajouterBlocIngredient(selectedId = null, quantite = '', unite = '') {
     attacherAutocomplete(lastBloc);
 }
 
+// --- Supprime les accents d'une chaîne pour une comparaison insensible aux diacritiques ---
+function normaliser(str) {
+    return str
+        .toLowerCase()
+        .normalize('NFD')               // décompose "â" → "a" + diacritique
+        .replace(/[\u0300-\u036f]/g, ''); // supprime les diacritiques
+}
+
 // =============================================
 // fonction d'autocomplétion pour les ingrédients
 // =============================================
@@ -157,7 +165,7 @@ function attacherAutocomplete(bloc) {
     const uniteSpan   = bloc.querySelector('.ingredient-unite');
 
     searchInput.addEventListener('input', function () {
-        const terme = this.value.trim().toLowerCase();
+        const terme = normaliser(this.value.trim());
         liste.innerHTML = '';
         hiddenInput.value = '';         // reset la sélection si on retape
         uniteSpan.textContent = 'N/A';
@@ -167,9 +175,7 @@ function attacherAutocomplete(bloc) {
             return;
         }
 
-        const resultats = ingredientsList.filter(ing =>
-            ing.nom_ingredient.toLowerCase().includes(terme)
-        );
+        const resultats = ingredientsList.filter(ing => normaliser(ing.nom_ingredient).includes(terme));
 
         if (resultats.length === 0) {
             liste.style.display = 'none';
