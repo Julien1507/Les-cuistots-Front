@@ -107,19 +107,26 @@ Promise.all([
 function ajouterBlocIngredient(selectedId = null, quantite = '', unite = '') {
     const container = document.getElementById('ingredients-container');
 
-    const options = ingredientsList.map(ing => {
-        const label = ing.id_utilisateur
-            ? `${ing.nom_ingredient} (perso)`
-            : ing.nom_ingredient;
-        return `<option value="${ing.id_ingredient}" data-unite="${ing.unite_default || ''}" ${parseInt(selectedId) === ing.id_ingredient ? 'selected' : ''}>${label}</option>`;
-    }).join('');
+    // Trouver le nom de l'ingrédient sélectionné (pour préremplir le champ texte)
+    const ingTrouve = ingredientsList.find(i => i.id_ingredient === parseInt(selectedId));
+    const nomPreRempli = ingTrouve ? ingTrouve.nom_ingredient : '';
+    const unitePreRemplie = unite || (ingTrouve ? ingTrouve.unite_default : '') || 'N/A';
 
     container.insertAdjacentHTML('beforeend', `
-        <div class="ingredient-bloc d-flex gap-2 mb-2 align-items-center">
-            <select class="form-control" name="ingredient_id[]" required>
-                <option value="">-- Choisir un ingrédient --</option>
-                ${options}
-            </select>
+        <div class="ingredient-bloc d-flex gap-2 mb-2 align-items-start">
+            <div class="autocomplete-wrapper position-relative" style="flex: 1">
+                <input
+                    type="text"
+                    class="form-control ingredient-search"
+                    placeholder="Rechercher un ingrédient..."
+                    autocomplete="off"
+                    value="${nomPreRempli}"
+                >
+                <input type="hidden" name="ingredient_id[]" value="${selectedId || ''}">
+                <ul class="autocomplete-list list-unstyled border rounded bg-white shadow-sm position-absolute w-100 mb-0"
+                    style="z-index:1000; max-height:200px; overflow-y:auto; display:none; top:100%">
+                </ul>
+            </div>
             <input
                 type="number"
                 class="form-control"
@@ -130,18 +137,73 @@ function ajouterBlocIngredient(selectedId = null, quantite = '', unite = '') {
                 style="max-width: 120px"
                 value="${quantite || ''}"
             >
-            <span class="ingredient-unite text-muted" style="min-width: 80px">${unite || 'N/A'}</span>
+            <span class="ingredient-unite text-muted" style="min-width: 80px; padding-top: 8px">${unitePreRemplie}</span>
             <button type="button" class="btn btn-danger btn-remove">✕</button>
         </div>
     `);
 
-    const lastBloc  = container.lastElementChild;
-    const select    = lastBloc.querySelector('select');
-    const uniteSpan = lastBloc.querySelector('.ingredient-unite');
+    const lastBloc = container.lastElementChild;
+    attacherAutocomplete(lastBloc);
+}
 
-    select.addEventListener('change', function () {
-        const selectedOption = this.options[this.selectedIndex];
-        uniteSpan.textContent = selectedOption.dataset.unite || 'N/A';
+// =============================================
+// fonction d'autocomplétion pour les ingrédients
+// =============================================
+
+function attacherAutocomplete(bloc) {
+    const searchInput = bloc.querySelector('.ingredient-search');
+    const hiddenInput = bloc.querySelector('input[name="ingredient_id[]"]');
+    const liste       = bloc.querySelector('.autocomplete-list');
+    const uniteSpan   = bloc.querySelector('.ingredient-unite');
+
+    searchInput.addEventListener('input', function () {
+        const terme = this.value.trim().toLowerCase();
+        liste.innerHTML = '';
+        hiddenInput.value = '';         // reset la sélection si on retape
+        uniteSpan.textContent = 'N/A';
+
+        if (terme.length < 1) {
+            liste.style.display = 'none';
+            return;
+        }
+
+        const resultats = ingredientsList.filter(ing =>
+            ing.nom_ingredient.toLowerCase().includes(terme)
+        );
+
+        if (resultats.length === 0) {
+            liste.style.display = 'none';
+            return;
+        }
+
+        resultats.forEach(ing => {
+            const li = document.createElement('li');
+            li.textContent = ing.is_public == 0 ? `${ing.nom_ingredient} (perso)` : ing.nom_ingredient;
+            li.style.cssText = 'padding: 6px 12px; cursor: pointer;';
+
+            li.addEventListener('mousedown', function () {
+                // mousedown déclenche avant blur, donc la liste ne disparaît pas trop tôt
+                searchInput.value     = ing.nom_ingredient;
+                hiddenInput.value     = ing.id_ingredient;
+                uniteSpan.textContent = ing.unite_default || 'N/A';
+                liste.style.display   = 'none';
+            });
+
+            li.addEventListener('mouseover',  () => li.style.background = '#f8f4f0');
+            li.addEventListener('mouseout',   () => li.style.background = '');
+
+            liste.appendChild(li);
+        });
+
+        liste.style.display = 'block';
+    });
+
+    // Fermer la liste quand on quitte le champ
+    searchInput.addEventListener('blur', function () {
+        setTimeout(() => { liste.style.display = 'none'; }, 150);
+    });
+    searchInput.addEventListener('focus', function () {
+        if (this.value.trim().length >= 1) this.dispatchEvent(new Event('input'));
     });
 }
 
@@ -195,6 +257,14 @@ const form = document.querySelector('form');
 
 form.addEventListener('submit', async function (e) {
     e.preventDefault();
+
+    const hiddenIds = document.querySelectorAll('input[name="ingredient_id[]"]');
+    for (const input of hiddenIds) {
+        if (!input.value) {
+            alert('Veuillez sélectionner un ingrédient dans la liste de suggestions.');
+            return;
+        }
+    }
 
     try {
         const formData = new FormData(form);

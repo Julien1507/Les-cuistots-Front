@@ -54,6 +54,14 @@ if (!token) {
     form.addEventListener('submit', async function (event) {
         event.preventDefault();
 
+        const hiddenIds = document.querySelectorAll('input[name="ingredient_id[]"]');
+        for (const input of hiddenIds) {
+            if (!input.value) {
+                alert('Veuillez sélectionner un ingrédient dans la liste de suggestions.');
+                return;
+            }
+        }
+
         try {
             const formData = new FormData(form);
             const response = await fetch(`${API_URL}/add_recipe.php`, {
@@ -127,48 +135,94 @@ fetch(`${API_URL}/get_ingredients.php`, {
 document.getElementById('addIngredient').addEventListener('click', function () {
     const container = document.getElementById('ingredients-container');
 
-    // On construit les <option> à partir de la liste chargée au démarrage
-    const options = ingredientsList.map(ing => {
-        const label = ing.id_utilisateur
-            ? `${ing.nom_ingredient} (perso)`
-            : ing.nom_ingredient;
-        return `<option value="${ing.id_ingredient}" data-unite="${ing.unite_default || ''}">${label}</option>`;
-    }).join('');
-
-    // On ajoute un nouveau bloc ingrédient avec un <select> à la place du champ texte libre
     container.insertAdjacentHTML('beforeend', `
-        <div class="ingredient-bloc d-flex gap-2 mb-2 align-items-center">
-            <select class="form-control" name="ingredient_id[]" required>
-                <option value="">-- Choisir un ingrédient --</option>
-                ${options}
-            </select>
-            <input 
-                type="number" 
-                class="form-control" 
-                name="ingredient_quantite[]" 
-                placeholder="Quantité" 
-                min="0" 
-                step="0.1" 
+        <div class="ingredient-bloc d-flex gap-2 mb-2 align-items-start">
+            <div class="autocomplete-wrapper position-relative" style="flex: 1">
+                <input
+                    type="text"
+                    class="form-control ingredient-search"
+                    placeholder="Rechercher un ingrédient..."
+                    autocomplete="off"
+                >
+                <input type="hidden" name="ingredient_id[]">
+                <ul class="autocomplete-list list-unstyled border rounded bg-white shadow-sm position-absolute w-100 mb-0"
+                    style="z-index:1000; max-height:200px; overflow-y:auto; display:none; top:100%">
+                </ul>
+            </div>
+            <input
+                type="number"
+                class="form-control"
+                name="ingredient_quantite[]"
+                placeholder="Quantité"
+                min="0"
+                step="0.1"
                 style="max-width: 120px"
             >
-            <!-- Affiche l'unité automatiquement quand on choisit un ingrédient -->
-            <span class="ingredient-unite text-muted" style="min-width: 80px">N/A</span>
+            <span class="ingredient-unite text-muted" style="min-width: 80px; padding-top: 8px">N/A</span>
             <button type="button" class="btn btn-danger btn-remove">✕</button>
         </div>
     `);
 
-    // Quand l'utilisateur choisit un ingrédient dans le select,
-    // on affiche automatiquement son unité (grammes, ml, etc.)
     const lastBloc = container.lastElementChild;
-    const select = lastBloc.querySelector('select');
-    const uniteSpan = lastBloc.querySelector('.ingredient-unite');
-
-    select.addEventListener('change', function () {
-        const selectedOption = this.options[this.selectedIndex];
-        // data-unite contient l'unité stockée dans la BDD
-        uniteSpan.textContent = selectedOption.dataset.unite || 'N/A';
-    });
+    attacherAutocomplete(lastBloc);
 });
+
+function attacherAutocomplete(bloc) {
+    const searchInput = bloc.querySelector('.ingredient-search');
+    const hiddenInput = bloc.querySelector('input[name="ingredient_id[]"]');
+    const liste       = bloc.querySelector('.autocomplete-list');
+    const uniteSpan   = bloc.querySelector('.ingredient-unite');
+
+    searchInput.addEventListener('input', function () {
+        const terme = this.value.trim().toLowerCase();
+        liste.innerHTML = '';
+        hiddenInput.value = '';         // reset la sélection si on retape
+        uniteSpan.textContent = 'N/A';
+
+        if (terme.length < 1) {
+            liste.style.display = 'none';
+            return;
+        }
+
+        const resultats = ingredientsList.filter(ing =>
+            ing.nom_ingredient.toLowerCase().includes(terme)
+        );
+
+        if (resultats.length === 0) {
+            liste.style.display = 'none';
+            return;
+        }
+
+        resultats.forEach(ing => {
+            const li = document.createElement('li');
+            li.textContent = ing.is_public == 0 ? `${ing.nom_ingredient} (perso)` : ing.nom_ingredient;
+            li.style.cssText = 'padding: 6px 12px; cursor: pointer;';
+
+            li.addEventListener('mousedown', function () {
+                // mousedown déclenche avant blur, donc la liste ne disparaît pas trop tôt
+                searchInput.value     = ing.nom_ingredient;
+                hiddenInput.value     = ing.id_ingredient;
+                uniteSpan.textContent = ing.unite_default || 'N/A';
+                liste.style.display   = 'none';
+            });
+
+            li.addEventListener('mouseover',  () => li.style.background = '#f8f4f0');
+            li.addEventListener('mouseout',   () => li.style.background = '');
+
+            liste.appendChild(li);
+        });
+
+        liste.style.display = 'block';
+    });
+
+    // Fermer la liste quand on quitte le champ
+    searchInput.addEventListener('blur', function () {
+        setTimeout(() => { liste.style.display = 'none'; }, 150);
+    });
+    searchInput.addEventListener('focus', function () {
+        if (this.value.trim().length >= 1) this.dispatchEvent(new Event('input'));
+    });
+}
 
 // --- Gestion des étapes ---
 document.getElementById('addEtape').addEventListener('click', function () {
