@@ -51,12 +51,12 @@ afficherMessageSuccesLogin();
 const passwordInput = document.getElementById('mdp');
 const togglePassword = document.getElementById('togglePassword');
 
-if (passwordInput && togglePassword) {
-    togglePassword.addEventListener('click', () => {
-        if (passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-        } else {
-            passwordInput.type = 'password';
-        }
-    });
-}
+togglePassword.addEventListener('click', () => {
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        togglePassword.textContent = 'Masquer';
+    } else {
+        passwordInput.type = 'password';
+        togglePassword.textContent = 'Afficher';
+    }
+});

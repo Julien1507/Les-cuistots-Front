@@ -56,16 +56,25 @@
 
 .password-container {
     position: relative;
-    display: flex;
-    align-items: center;
+}
+
+.password-container input {
+    width: 100%;
+    padding-right: 80px;
 }
 
 .password-container button {
     position: absolute;
     right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    
     background: transparent;
     border: none;
     color: var(--couleur-principale);
     font-weight: 700;
     cursor: pointer;
+
+    padding: 0;
+    line-height: 1;
 }
