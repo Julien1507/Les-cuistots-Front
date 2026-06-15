@@ -85,6 +85,13 @@ header .navbar-nav {
     transition: all 0.3s ease-in-out;
 }
 
+/* Lien actif dans la navbar */
+.navbar .nav-link.active {
+    color: var(--couleur-principale) !important; /* orange */
+    font-weight: 700;
+    border-bottom: 2px solid var(--couleur-principale);
+}
+
 /* Onglets de navigation (nav-tabs) */
 .nav-tabs {
     border-bottom: 2px solid #e8ddd8 !important;
