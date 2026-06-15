@@ -76,3 +76,12 @@ async function chargerDashboard() {
 
 // Lancement
 initBackOffice();
+
+// Onglet actif selon la page courante
+document.querySelectorAll('.nav-tabs .nav-link').forEach(link => {
+    const page = window.location.pathname.split('/').pop();
+    link.classList.remove('active');
+    if (link.getAttribute('href') === page) {
+        link.classList.add('active');
+    }
+});

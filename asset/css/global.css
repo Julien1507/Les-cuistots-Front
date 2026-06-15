@@ -85,6 +85,29 @@ header .navbar-nav {
     transition: all 0.3s ease-in-out;
 }
 
+/* Onglets de navigation (nav-tabs) */
+.nav-tabs {
+    border-bottom: 2px solid #e8ddd8 !important;
+}
+.nav-tabs .nav-link {
+    color: var(--couleur-secondaire) !important;
+    font-weight: 600 !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    border-radius: 0 !important;
+    margin-bottom: -2px !important;
+}
+.nav-tabs .nav-link:hover {
+    color: var(--couleur-principale) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+}
+.nav-tabs .nav-link.active {
+    color: var(--couleur-principale) !important;
+    border-bottom-color: var(--couleur-principale) !important;
+    background: transparent !important;
+}
+
 /* ---- CARTES RECETTES (utilisées sur index et recipe_list) ---- */
 .carte {
     background: white;
