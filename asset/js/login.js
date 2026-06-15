@@ -15,7 +15,7 @@ async function login() {
 
         if (data.success) {
             localStorage.setItem('token', data.token);
-            sessionStorage.setItem('loginSuccessMessage', 'Connexion réussie. Bienvenue sur Les Cuistots !');
+            sessionStorage.setItem('loginSuccessMessage', 'Connexion réussie. Bienvenue sur Flavoria !');
             window.location.href = '../pages/index.html';
             return;
         }
