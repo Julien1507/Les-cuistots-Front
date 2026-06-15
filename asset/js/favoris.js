@@ -27,8 +27,16 @@ async function chargerEtatFavoris() {
 function mettreAJourCoeurs() {
     document.querySelectorAll('.btn-coeur').forEach(btn => {
         const id = Number(btn.dataset.id);
-        btn.textContent = idsFavoris.has(id) ? '❤️' : '🤍';
-        btn.title = idsFavoris.has(id) ? 'Retirer des favoris' : 'Ajouter aux favoris';
+
+        if (idsFavoris.has(id)) {
+            // Favori actif : cœur plein orange
+            btn.innerHTML = '<i class="bi bi-heart-fill" style="color: #C95F0A;"></i>';
+            btn.title = 'Retirer des favoris';
+        } else {
+            // Pas favori : cœur vide
+            btn.innerHTML = '<i class="bi bi-heart"></i>';
+            btn.title = 'Ajouter aux favoris';
+        }
     });
 }
 
@@ -70,7 +78,7 @@ async function toggleFavoriCarte(btn) {
 document.addEventListener('click', function (e) {
     const btn = e.target.closest('.btn-coeur');
     if (btn) {
-        e.preventDefault(); // évite de suivre le lien parent si le cœur est dans un <a>
+        e.preventDefault();
         toggleFavoriCarte(btn);
     }
 });

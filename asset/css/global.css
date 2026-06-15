@@ -231,9 +231,10 @@ footer p {
     margin-bottom: 0.5rem;
 }
 
+/* --- Boutons --- */
 .btn-primary {
     background-color: var(--couleur-principale);
-    border: none;
+    border: 1px solid var(--couleur-principale);
     color: white;
     font-weight: 700;
     border-radius: 50px;
@@ -242,13 +243,14 @@ footer p {
 
 .btn-primary:hover {
     background-color: var(--couleur-secondaire);
+    border-color: var(--couleur-secondaire);
     transform: translateY(-2px);
     transition: all 0.2s ease;
 }
 
 .btn-secondary {
     background-color: var(--couleur-secondaire);
-    border: none;
+    border: 1px solid var(--couleur-secondaire);
     color: white;
     font-weight: 700;
     border-radius: 50px;
@@ -257,6 +259,7 @@ footer p {
 
 .btn-secondary:hover {
     background-color: var(--couleur-principale);
+    border-color: var(--couleur-principale);
     transform: translateY(-2px);
     transition: all 0.2s ease;
 }
@@ -291,4 +294,21 @@ footer p {
     color: white;
     transform: translateY(-2px);
     transition: all 0.2s ease;
+}
+
+/* --- Formulaire --- */
+input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    margin-bottom: 1rem;
+}
+
+input:focus {
+    outline: none !important;
+    border-color: var(--couleur-principale) !important;
+    box-shadow: 0 0 0 4px rgba(245, 133, 63, 0.15) !important;
 }

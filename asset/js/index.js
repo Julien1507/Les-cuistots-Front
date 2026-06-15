@@ -27,7 +27,7 @@ async function chargerDernieresRecettes() {
                     <div class="carte-meta">
                         <span class="meta-cats">${categorie}${categorie && cuisine ? ' • ' : ''}${cuisine}</span>
                         <span class="temps">
-                            <i class="ti ti-clock" aria-hidden="true"></i>
+                            <i class="bi bi-clock" aria-hidden="true"></i>
                             ${recette.temps_realisation_min ?? '?'} min
                         </span>
                     </div>

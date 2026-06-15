@@ -53,6 +53,11 @@
     transition: all 0.2s ease;
 }
 
+.login input[type="submit"]:hover {
+    background-color: var(--couleur-secondaire);
+    transform: translateY(-2px);
+}
+
 
 .password-container {
     position: relative;
