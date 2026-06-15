@@ -16,29 +16,32 @@ async function chargerDernieresRecettes() {
             const categorie = recette.nom_categorie || '';
             const cuisine = recette.nom_cuisine || '';
             return `
-            <a href="recipe.html?id=${recette.id_recette}" class="carte">
-                <img
-                    src="${imageSrc}"
-                    alt="${recette.titre}"
-                    class="carte-img"
-                    onerror="this.src='../asset/images/recettes/default.png'"
-                >
-                <div class="carte-body">
-                    <div class="carte-meta">
-                        <span class="meta-cats">${categorie}${categorie && cuisine ? ' • ' : ''}${cuisine}</span>
-                        <span class="temps">
-                            <i class="bi bi-clock" aria-hidden="true"></i>
-                            ${recette.temps_realisation_min ?? '?'} min
-                        </span>
-                    </div>
-                    <p class="carte-titre">${recette.titre}</p>
-                    <div class="carte-footer">
-                        <span class="difficulte">${recette.difficulte ?? ''}</span>
-                        <button class="btn-coeur" data-id="${recette.id_recette}" title="Ajouter aux favoris">🤍</button>
-                    </div>
-                </div>
-            </a>
-        `;
+                    <a href="recipe.html?id=${recette.id_recette}" class="carte">
+                        <img
+                            src="${imageSrc}"
+                            alt="${recette.titre}"
+                            class="carte-img"
+                            onerror="this.src='../asset/images/recettes/default.png'"
+                        >
+
+                        <button
+                            class="btn-coeur"
+                            data-id="${recette.id_recette}"
+                            title="Ajouter aux favoris"
+                        >
+                            🤍
+                        </button>
+
+                        <div class="carte-body">
+                            <p class="carte-titre">${recette.titre}</p>
+
+                            <span class="temps">
+                                <i class="bi bi-clock"></i>
+                                ${recette.temps_realisation_min ?? '?'} min
+                            </span>
+                        </div>
+                    </a>
+                    `;
         }).join('');
 
     } catch (erreur) {
