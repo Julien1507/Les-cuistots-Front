@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Titre (aussi dans l'onglet du navigateur)
     const titre = meta.titre || 'Recette sans titre';
     setText('recipe-title', titre);
-    document.title = titre + ' — Les Cuistots';
+    document.title = titre + ' — Flavoria';
 
     // Image
     const imgEl = document.getElementById('recipe-image');

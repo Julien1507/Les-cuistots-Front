@@ -1,61 +1,138 @@
 /* ============================================================
-RECIPE_LIST.CSS — Styles spécifiques à la liste des recettes
+   recipe_list.css — Style menu avec miniatures
    ============================================================ */
 
-/* ---- BARRE DE RECHERCHE ---- */
 
-
-.search-bar-wrapper {
-    background-color: white;
-    padding: 24px 0;
-    box-shadow: 0 2px 12px rgba(124, 54, 38, 0.08);
-    position: sticky;
-    top: 70px; /* sous la navbar fixe */
-    z-index: 100;
+/* --- Recherche --- */
+#recipe-search-btn {
+    padding: 14px 24px;
+    border-radius: 12px;
 }
 
-.search-bar-wrapper .form-control {
-    border: 2px solid #f0e0d6;
-    border-radius: 50px 0 0 50px;
-    padding: 12px 20px;
-    font-size: 0.95rem;
-    background-color: var(--bg-clair);
-    color: var(--texte-sombre);
-    box-shadow: none;
+/* --- Label de section (nom de la catégorie) --- */
+.menu-section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 0;
+    margin-top: 2rem;
 }
 
-.search-bar-wrapper .form-control:focus {
-    border-color: var(--couleur-principale);
-    box-shadow: none;
+/* Supprime la marge du premier groupe */
+.menu-group:first-child .menu-section-label {
+    margin-top: 0;
 }
 
-/* ---- SECTION RÉSULTATS ---- */
-.section-recettes {
-    padding: 50px 0 70px;
+/* --- Ligne d'une recette --- */
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0.85rem 0;
+    border-bottom: 1px dashed #ddd;
+}
+.menu-item:last-child {
+    border-bottom: none;
+}
+.menu-item:hover {
+    background-color: #faf7f4;
 }
 
-/* ---- FEEDBACK ---- */
-.recipes-feedback {
-    font-size: 0.85rem;
-    color: #999;
-    margin-bottom: 1.5rem;
-}
-
-/* ---- AUCUN RÉSULTAT ---- */
-.no-results {
-    text-align: center;
-    padding: 60px 0;
-    color: #bbb;
-    width: 100%;
-}
-
-.no-results span {
-    font-size: 3rem;
-    display: block;
-    margin-bottom: 1rem;
-}
-
-.no-results p {
-    font-family: 'Playfair Display', serif;
+/* --- Miniature --- */
+.menu-thumb {
+    width: 64px;
+    min-width: 64px;
+    height: 48px;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #e8e0d5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b5a899;
     font-size: 1.2rem;
+    flex-shrink: 0;
+}
+.menu-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Partie centrale : titre + sous-titre --- */
+.menu-center {
+    flex: 1;
+    min-width: 0;
+}
+.menu-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    text-decoration: none;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.menu-name:hover {
+    color: #C95F0A;
+}
+.menu-sub {
+    font-size: 0.78rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+/* --- Ligne pointillée entre le titre et le temps --- */
+.menu-dots {
+    flex: 1;
+    min-width: 16px;
+    height: 1px;
+    border-bottom: 2px dotted #ddd;
+}
+
+/* --- Partie droite : temps + difficulté --- */
+.menu-right {
+    text-align: right;
+    min-width: 72px;
+    flex-shrink: 0;
+}
+.menu-time {
+    font-size: 0.82rem;
+    color: #666;
+}
+.menu-diff {
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* Couleurs de difficulté */
+.diff-facile    { color: #3B6D11; }
+.diff-moyen     { color: #854F0B; }
+.diff-difficile { color: #993C1D; }
+
+/* --- Bouton favori (cœur) --- */
+.btn-coeur {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    transition: border-color 0.15s;
+}
+.btn-coeur:hover {
+    border-color: #C95F0A;
 }

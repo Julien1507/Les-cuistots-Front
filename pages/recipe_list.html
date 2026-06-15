@@ -1,42 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Liste des recettes</title>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-	<link rel="stylesheet" href="../asset/css/global.css">
-	<link rel="stylesheet" href="../asset/css/recipe_list.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recettes — Flavoria</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../asset/css/global.css">
+    <link rel="stylesheet" href="../asset/css/recipe_list.css">
 </head>
 <body>
+
 <div id="header-placeholder"></div>
 
-	<main>
-		<section class="recipe-search py-5">
-			<div class="container">
-				<h1 class="mb-4">Rechercher une recette</h1>
+<main>
+    <section class="recipe-search py-5">
+        <div class="container-fluid">
+            <h1 class="mb-4">Rechercher une recette</h1>
 
-				<form id="recipe-search-form" class="row g-2 mb-4" autocomplete="off">
-					<div class="col-12 col-md-9">
-						<input
-							type="search"
-							id="recipe-search-input"
-							class="form-control"
-							placeholder="Ex: tajine, dessert, italienne..."
-						>
-					</div>
-					<div class="col-12 col-md-3 d-grid btn-container">
-						<button type="submit" class="btn btn-primary">Rechercher</button>
-					</div>
-				</form>
+            <form id="recipe-search-form" class="mb-4" autocomplete="off">
+				<div class="d-flex gap-2 align-items-center">
+					<input
+						type="search"
+						id="recipe-search-input"
+						class="mb-0"
+						placeholder="Ex: tajine, dessert, italienne..."
+					>
+					<button type="submit" class="btn btn-primary" id="recipe-search-btn">
+						Rechercher
+					</button>
+				</div>
+			</form>
 
-				<p id="recipes-feedback" class="text-muted mb-3"></p>
-				<div id="recipes-results" class="row g-3"></div>
-			</div>
-		</section>
-	</main>
+			<!-- TODO: ajouter les filtres de recherche -->
+
+			<!-- message de feedback pour la recherche -->
+            <p id="recipes-feedback" class="text-muted mb-3"></p>
+
+            <!-- Les groupes de recettes par catégorie sont injectés ici par recipe_list.js -->
+            <div id="recipes-results"></div>
+        </div>
+    </section>
+</main>
 
 <div id="footer-placeholder"></div>
+
 <script src="../asset/js/config.js"></script>
 <script src="../asset/js/favoris.js"></script>
 <script src="../asset/js/components.js"></script>
