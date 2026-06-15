@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ajouter une recette</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../asset/css/global.css">
     <link rel="stylesheet" href="../asset/css/add_recipe.css">
 </head>
@@ -11,8 +12,8 @@
 <div id="header-placeholder"></div>
 
 <main>
-    <section id="add-recipe">
-        <div class="container-fluid">
+    <section id="add-recipe" class="py-5">
+        <div class="container">
             <div class="wrapper">
                 <h1 class="mb-4">Ajouter une recette</h1>
 
@@ -38,6 +39,7 @@
                                 placeholder="Ex : Tarte aux pommes" required>
                         </div>
 
+                        <!-- ✅ Un seul .row — cuisine, catégorie et nb_personnes dans les mêmes colonnes -->
                         <div class="row g-3">
                             <div class="col-sm-6">
                                 <label for="id_cuisine" class="form-label">Cuisine</label>
@@ -51,16 +53,16 @@
                                     <option value="">-- Choisir --</option>
                                 </select>
                             </div>
-                            <div class="row g-3 mt-1">
-    <div class="col-sm-6">
-        <label for="nb_personnes" class="form-label">Nombre de personnes</label>
-        <div class="input-group">
-            <button type="button" class="btn btn-outline-secondary" id="btn-moins-pers">−</button>
-            <input type="number" class="form-control text-center" id="nb_personnes" name="nb_personnes" min="1" max="99" value="4"  style="max-width: 70px;" required>
-            <button type="button" class="btn btn-outline-secondary" id="btn-plus-pers">+</button>
-        </div>
-    </div>
-</div>
+                            <div class="col-sm-6">
+                                <label for="nb_personnes" class="form-label">Nombre de personnes</label>
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-outline-secondary" id="btn-moins-pers">−</button>
+                                    <input type="number" class="form-control text-center" id="nb_personnes"
+                                           name="nb_personnes" min="1" max="99" value="4"
+                                           style="max-width: 70px;" required>
+                                    <button type="button" class="btn btn-outline-secondary" id="btn-plus-pers">+</button>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="row g-3 mt-1">
@@ -90,9 +92,9 @@
                             <button type="button" id="addIngredient" class="btn btn-outline-primary">
                                 + Ajouter un ingrédient
                             </button>
-                            <button type="button" id="openModalIngredientPerso" class="btn btn-outline-secondary" 
+                            <button type="button" id="openModalIngredientPerso" class="btn btn-outline-secondary"
                                     style="display:none;"
-                                    data-bs-toggle="modal" 
+                                    data-bs-toggle="modal"
                                     data-bs-target="#modalIngredientPerso">
                                 + Créer un ingrédient personnalisé
                             </button>
@@ -193,8 +195,8 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../asset/js/config.js"></script>
 <script src="../asset/js/logout.js"></script>
-<script src="../asset/js/nav.js"></script>        
-<script src="../asset/js/components.js"></script>  
+<script src="../asset/js/nav.js"></script>
+<script src="../asset/js/components.js"></script>
 <script src="../asset/js/add_recipe.js"></script>
 <script src="../asset/js/authentification.js"></script>
 <script src="../asset/js/login.js"></script>

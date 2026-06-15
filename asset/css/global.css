@@ -24,25 +24,25 @@ body {
     color: var(--texte-sombre);
 }
 
-main {
-    margin-top: 70px; /* Compense la hauteur de la navbar fixe */
-}
-
 /* 70px pour la navbar + 60px pour le footer */
 html, main, body {
-    min-height: calc(100vh - 130px) !important; 
+    min-height: calc(100vh - 150px) !important; 
 }
 
 main {
-    margin-top: 70px !important;
+    margin-top: 90px !important;
 }
 
 
 /* ---- NAVBAR ---- */
 
+#header-placeholder {
+    height: fit-content;
+}
+
 header .navbar {
     background-color: var(--couleur-ternaire) !important;
-    min-height: 70px;
+    min-height: 90px;
     box-shadow: 0 1px 8px hsla(23, 46%, 11%, 0.2);
 }
 

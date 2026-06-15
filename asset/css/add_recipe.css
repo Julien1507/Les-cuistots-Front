@@ -1,9 +1,7 @@
 /* ===== add_recipe.css ===== */
 
 #add-recipe .wrapper {
-    max-width: 760px;
-    margin: 2rem auto;
-    padding: 0 1rem;
+    margin: 0;
 }
 
 /* Carte de section */
