@@ -115,8 +115,10 @@ async function loadMesRecettes() {
                     <h5 class="card-title mb-1">${recipe.titre}</h5>
                     <small class="text-muted">${recipe.nom_categorie ?? ''} · ${recipe.nom_cuisine ?? ''} · ${recipe.temps_realisation_min ?? '?'} min</small>
                 </div>
-                <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-outline-primary">Voir</a>
-                <a href="edit_recipe.html?id=${recipe.id_recette}" class="btn btn-outline-primary">Modifier</a>
+                <div class="btn-container">
+                    <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-outline-primary">Voir</a>
+                    <a href="edit_recipe.html?id=${recipe.id_recette}" class="btn btn-primary">Modifier</a>
+                </div>
             </div>
         </div>
     `).join('');
@@ -178,7 +180,7 @@ async function loadMesFavoris() {
                         </small>
                     </div>
                     <div class="d-flex gap-2">
-                        <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-primary">Voir</a>
+                        <a href="recipe.html?id=${recipe.id_recette}" class="btn btn-outline-primary">Voir</a>
                         <button
                             class="btn btn-danger js-supprimer-favori"
                             data-id="${recipe.id_recette}"
