@@ -24,7 +24,7 @@ body {
     color: var(--texte-sombre);
 }
 
-/* 70px pour la navbar + 60px pour le footer */
+/* 90px pour la navbar + 60px pour le footer */
 html, main, body {
     min-height: calc(100vh - 150px) !important; 
 }
