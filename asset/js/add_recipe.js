@@ -285,10 +285,10 @@ function resetImageZone() {
     const zone = document.querySelector('.img-upload-zone');
     zone.innerHTML = `
         <input type="file" id="image" name="image" accept="image/*">
-        <span style="font-size: 2rem;">🖼️</span>
+        <i class="bi bi-image" style="font-size: 2rem; color: #adb5bd;"></i>
         <span>Cliquer pour choisir une image</span>
     `;
-    attachImageListener(); // réattache le listener sur le nouvel input
+    attachImageListener();
 }
 
 attachImageListener(); // premier appel au chargement de la page

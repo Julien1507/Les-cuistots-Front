@@ -58,9 +58,30 @@
 }
 
 /* boutons - & + */
+/* Annule le padding géant et le margin du global sur cet input précis */
+#nb_personnes {
+    padding: 0.375rem 0.75rem;
+    margin-bottom: 0;
+    border-radius: 0 !important;
+    width: auto;
+}
 
-#btn-moins-pers, #btn-plus-pers {
-    transform: translateY(0px) !important;
+/* Rétablit les border-radius Bootstrap aux extrémités */
+#btn-moins-pers {
+    border-radius: 8px 0 0 8px !important;
+}
+#btn-plus-pers {
+    border-radius: 0 8px 8px 0 !important;
+}
+
+/* Supprime les flèches des inputs type="number" */
+#nb_personnes::-webkit-outer-spin-button,
+#nb_personnes::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+#nb_personnes {
+    -moz-appearance: textfield; /* Firefox */
 }
 
 /* Boutons de difficulté */
