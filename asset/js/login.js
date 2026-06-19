@@ -1,20 +1,25 @@
-console.log('API_URL au démarrage:', typeof API_URL, API_URL);
+/**
+ * Authentifie un utilisateur.
+ * Envoie l'email et le mot de passe à l'API puis
+ * stocke le token de connexion en cas de succès */
 async function login() {
     const email = document.getElementById('email').value;
     const mdp = document.getElementById('mdp').value;
     const resultat = document.getElementById('resultat');
 
     try {
+        // Envoi des identifiants au serveur
         const response = await fetch(`${API_URL}/login.php`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, mdp })
         });
 
+        // Conversion de la réponse JSON en objet JavaScript
         const data = await response.json();
 
         if (data.success) {
-            localStorage.setItem('token', data.token);
+            localStorage.setItem('token', data.token); // Sauvegarde du token de session
             sessionStorage.setItem('loginSuccessMessage', 'Connexion réussie. Bienvenue sur Flavoria !');
             window.location.href = '../pages/index.html';
             return;
@@ -26,6 +31,8 @@ async function login() {
     }
 }
 
+
+/* Affiche un message de succès après une connexion réussie */
 function afficherMessageSuccesLogin() {
     const messageElement = document.getElementById('message-bienvenue');
 

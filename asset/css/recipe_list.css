@@ -46,7 +46,6 @@
 .menu-thumb {
     width: 64px;
     min-width: 64px;
-    height: 48px;
     border-radius: 4px;
     overflow: hidden;
     background-color: #e8e0d5;
@@ -136,3 +135,4 @@
 .btn-coeur:hover {
     border-color: #C95F0A;
 }
+

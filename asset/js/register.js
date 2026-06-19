@@ -1,18 +1,22 @@
 async function register(event) {
-    event.preventDefault(); // 👈 empêche le rechargement de la page
+     // Empêche le rechargement automatique de la page lors de l'envoi du formulaire
+    event.preventDefault(); 
 
+    // Récupération des valeurs saisies par l'utilisateur
     const nom = document.getElementById('nom').value;
     const prenom = document.getElementById('prenom').value;
     const pseudo = document.getElementById('pseudo').value;
     const email = document.getElementById('email').value;
     const mdp = document.getElementById('mot_de_passe').value;
 
+    // Envoi des données à l'API via une requête POST
     const response = await fetch(`${API_URL}/register.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nom, prenom, pseudo, email, mdp })
     });
 
+     // Conversion de la réponse JSON en objet JavaScript
     const data = await response.json();
 
     if (data.success) {
