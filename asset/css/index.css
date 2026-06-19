@@ -9,6 +9,7 @@ INDEX.CSS — Styles spécifiques à la page d'accueil
     padding: 100px 0 80px;
     position: relative;
     overflow: hidden;
+    min-height: calc(100vh - 90px); /* Ajustez la hauteur pour tenir compte de la barre de navigation */
 }
 
 .hero::before {

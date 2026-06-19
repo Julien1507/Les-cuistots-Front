@@ -7,7 +7,7 @@ async function register(event) {
     const prenom = document.getElementById('prenom').value;
     const pseudo = document.getElementById('pseudo').value;
     const email = document.getElementById('email').value;
-    const mdp = document.getElementById('mot_de_passe').value;
+    const mdp = document.getElementById('mdp').value;
 
     // Envoi des données à l'API via une requête POST
     const response = await fetch(`${API_URL}/register.php`, {

@@ -85,6 +85,36 @@ header .navbar-nav {
     transition: all 0.3s ease-in-out;
 }
 
+/* Lien actif dans la navbar */
+.navbar .nav-link.active {
+    color: var(--couleur-principale) !important; /* orange */
+    font-weight: 700;
+    border-bottom: 2px solid var(--couleur-principale);
+}
+
+/* Onglets de navigation (nav-tabs) */
+.nav-tabs {
+    border-bottom: 2px solid #e8ddd8 !important;
+}
+.nav-tabs .nav-link {
+    color: var(--couleur-secondaire) !important;
+    font-weight: 600 !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    border-radius: 0 !important;
+    margin-bottom: -2px !important;
+}
+.nav-tabs .nav-link:hover {
+    color: var(--couleur-principale) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+}
+.nav-tabs .nav-link.active {
+    color: var(--couleur-principale) !important;
+    border-bottom-color: var(--couleur-principale) !important;
+    background: transparent !important;
+}
+
 /* ---- CARTES RECETTES (utilisées sur index et recipe_list) ---- */
 .carte {
     position: relative;
@@ -232,6 +262,71 @@ footer p {
 }
 
 /* --- Boutons --- */
+/* --- Boutons --- */
+.btn-primary {
+    --bs-btn-bg: var(--couleur-principale);
+    --bs-btn-border-color: var(--couleur-principale);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--couleur-secondaire);
+    --bs-btn-hover-border-color: var(--couleur-secondaire);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--couleur-secondaire);
+    --bs-btn-active-border-color: var(--couleur-secondaire);
+    --bs-btn-active-color: #fff;
+    --bs-btn-focus-shadow-rgb: 245, 133, 63;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary {
+    --bs-btn-bg: var(--couleur-secondaire);
+    --bs-btn-border-color: var(--couleur-secondaire);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--couleur-principale);
+    --bs-btn-hover-border-color: var(--couleur-principale);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--couleur-principale);
+    --bs-btn-active-border-color: var(--couleur-principale);
+    --bs-btn-active-color: #fff;
+    --bs-btn-focus-shadow-rgb: 124, 54, 38;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-primary {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--couleur-principale);
+    --bs-btn-color: var(--couleur-principale);
+    --bs-btn-hover-bg: var(--couleur-principale);
+    --bs-btn-hover-border-color: var(--couleur-principale);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--couleur-principale);
+    --bs-btn-active-border-color: var(--couleur-principale);
+    --bs-btn-active-color: #fff;
+    --bs-btn-focus-shadow-rgb: 245, 133, 63;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-secondary {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--couleur-secondaire);
+    --bs-btn-color: var(--couleur-secondaire);
+    --bs-btn-hover-bg: var(--couleur-secondaire);
+    --bs-btn-hover-border-color: var(--couleur-secondaire);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--couleur-secondaire);
+    --bs-btn-active-border-color: var(--couleur-secondaire);
+    --bs-btn-active-color: #fff;
+    --bs-btn-focus-shadow-rgb: 124, 54, 38;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
 .btn-primary {
     background-color: var(--couleur-principale);
     border: 1px solid var(--couleur-principale);
@@ -292,6 +387,22 @@ footer p {
     background-color: var(--couleur-secondaire);
     border-color: var(--couleur-secondaire);
     color: white;
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border: 1px solid #dc3545;
+    color: white;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #c82333;
     transform: translateY(-2px);
     transition: all 0.2s ease;
 }

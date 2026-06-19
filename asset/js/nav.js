@@ -4,6 +4,7 @@ async function initNav() {
 
     if (!token) {
         navAuth.style.visibility = 'visible'; // pas de token, on affiche direct
+        setActiveNavLink();
         return;
     }
 
@@ -24,6 +25,7 @@ async function initNav() {
     }
 
     navAuth.style.visibility = 'visible'; //  on affiche une fois que c'est prêt
+    setActiveNavLink();
 
     function renderLoggedIn(user) {
         const navAuth = document.getElementById('nav-auth');
@@ -47,4 +49,23 @@ async function initNav() {
         `;
     }
 
+}
+
+function setActiveNavLink() {
+    // 1. Récupère le nom du fichier courant depuis l'URL
+    //    Ex: "/pages/recipe_list.html" → "recipe_list"
+    const pageCourante = window.location.pathname
+        .split('/')       // ["", "pages", "recipe_list.html"]
+        .pop()            // "recipe_list.html"
+        .replace('.html', ''); // "recipe_list"
+
+    // 2. Sélectionne tous les liens qui ont un data-page
+    const liens = document.querySelectorAll('.nav-link[data-page]');
+
+    // 3. Pour chaque lien, compare son data-page avec la page courante
+    liens.forEach(lien => {
+        if (lien.dataset.page === pageCourante) {
+            lien.classList.add('active');
+        }
+    });
 }
