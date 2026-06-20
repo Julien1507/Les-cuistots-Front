@@ -286,6 +286,7 @@ document.getElementById('addIngredient').addEventListener('click', () => ajouter
 // Autocomplétion ingrédients
 // =============================================
 
+// Normalise une chaîne pour la comparaison (minuscules, sans accents)
 function normaliser(str) {
     return str
         .toLowerCase()
@@ -293,6 +294,7 @@ function normaliser(str) {
         .replace(/[\u0300-\u036f]/g, '');
 }
 
+// Attache les événements d'autocomplétion à un bloc d'ingrédient donné
 function attacherAutocomplete(bloc) {
     const searchInput = bloc.querySelector('.ingredient-search');
     const hiddenInput = bloc.querySelector('input[name="ingredient_id[]"]');
@@ -386,10 +388,12 @@ attachImageListener();
 // Ingrédient personnalisé
 // =============================================
 
+// Afficher le bouton "Ajouter un ingrédient perso" seulement si l'utilisateur est connecté
 if (token) {
     document.getElementById('openModalIngredientPerso').style.display = 'inline-block';
 }
 
+// Soumission du formulaire d'ingrédient personnalisé
 document.getElementById('saveIngredientPerso').addEventListener('click', async function () {
     const nom = document.getElementById('perso-nom').value.trim();
 
