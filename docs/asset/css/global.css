@@ -1,0 +1,425 @@
+/* ============================================================
+GLOBAL.CSS — Styles communs à toutes les pages
+Flavoria
+   ============================================================ */
+
+/* ---- FONTS ---- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+/* ---- VARIABLES ---- */
+:root {
+    --couleur-principale: #F5853F;
+    --couleur-secondaire: #7C3626;
+    --couleur-ternaire: #4E2218;
+    --couleur-police: #ffe7df;
+    --bg-clair: #fff8f4;
+    --texte-sombre: #2a1a10;
+    --border-color: #cdc9c6;
+}
+
+/* ---- BASE ---- */
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--bg-clair);
+    color: var(--texte-sombre);
+}
+
+/* 90px pour la navbar + 60px pour le footer */
+html, main, body {
+    min-height: calc(100vh - 150px) !important; 
+}
+
+main {
+    margin-top: 90px !important;
+}
+
+
+/* ---- NAVBAR ---- */
+
+#header-placeholder {
+    height: fit-content;
+}
+
+header .navbar {
+    background-color: var(--couleur-ternaire) !important;
+    min-height: 90px;
+    box-shadow: 0 1px 8px hsla(23, 46%, 11%, 0.2);
+}
+
+header .navbar-nav {
+    padding-top: 22px;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--couleur-police) !important;
+    font-weight: 700;
+}
+
+.navbar-brand img {
+    height: 70px;
+    width: auto;
+}
+
+.nav-link {
+    color: var(--couleur-police) !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+    color: var(--couleur-principale) !important;
+    transform: translateY(-2px);
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-custom {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1030;
+}
+
+.navbar-collapse {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Lien actif dans la navbar */
+.navbar .nav-link.active {
+    color: var(--couleur-principale) !important; /* orange */
+    font-weight: 700;
+    border-bottom: 2px solid var(--couleur-principale);
+}
+
+/* Onglets de navigation (nav-tabs) */
+.nav-tabs {
+    border-bottom: 2px solid #e8ddd8 !important;
+}
+.nav-tabs .nav-link {
+    color: var(--couleur-secondaire) !important;
+    font-weight: 600 !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    border-radius: 0 !important;
+    margin-bottom: -2px !important;
+}
+.nav-tabs .nav-link:hover {
+    color: var(--couleur-principale) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+}
+.nav-tabs .nav-link.active {
+    color: var(--couleur-principale) !important;
+    border-bottom-color: var(--couleur-principale) !important;
+    background: transparent !important;
+}
+
+/* ---- CARTES RECETTES (utilisées sur index et recipe_list) ---- */
+.carte {
+    position: relative;
+    display: block;
+    height: 380px;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    text-decoration: none;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    transition: transform .25s ease;
+}
+
+.carte:hover {
+    transform: translateY(-5px);
+    color: white;
+}
+
+.carte-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carte-body {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.85) 0%,
+        rgba(0,0,0,.35) 45%,
+        transparent 70%
+    );
+}
+
+.carte-titre {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.temps {
+    color: rgba(255,255,255,.9);
+    font-size: .9rem;
+}
+
+.btn-coeur {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 3;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(4px);
+
+    font-size: 1.2rem;
+    cursor: pointer;
+
+    transition: transform .2s ease;
+}
+
+.btn-coeur:hover {
+    transform: scale(1.1);
+}
+
+
+/* ---- EN-TÊTE DE PAGE (page-header) ---- */
+.page-header {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-police);
+    padding: 60px 0 50px;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    font-weight: 300;
+    opacity: 0.85;
+    margin: 0;
+}
+
+/* ---- SECTION TITRE (titre + lien "voir tout") ---- */
+.section-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.8rem;
+}
+
+.section-titre h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--couleur-secondaire);
+}
+
+.voir-tout {
+    color: var(--couleur-principale);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.voir-tout:hover {
+    color: var(--couleur-secondaire);
+}
+
+/* ---- FOOTER ---- */
+footer {
+    background-color: var(--couleur-ternaire) !important;
+}
+
+footer h6 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--couleur-police);
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: var(--couleur-police);
+    margin-bottom: 0.5rem;
+}
+
+/* --- Boutons --- */
+/* --- Boutons --- */
+.btn-primary {
+    --bs-btn-bg: var(--couleur-principale);
+    --bs-btn-border-color: var(--couleur-principale);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--couleur-secondaire);
+    --bs-btn-hover-border-color: var(--couleur-secondaire);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--couleur-secondaire);
+    --bs-btn-active-border-color: var(--couleur-secondaire);
+    --bs-btn-active-color: #fff;
+    --bs-btn-focus-shadow-rgb: 245, 133, 63;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary {
+    --bs-btn-bg: var(--couleur-secondaire);
+    --bs-btn-border-color: var(--couleur-secondaire);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--couleur-principale);
+    --bs-btn-hover-border-color: var(--couleur-principale);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--couleur-principale);
+    --bs-btn-active-border-color: var(--couleur-principale);
+    --bs-btn-active-color: #fff;
+    --bs-btn-focus-shadow-rgb: 124, 54, 38;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-primary {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--couleur-principale);
+    --bs-btn-color: var(--couleur-principale);
+    --bs-btn-hover-bg: var(--couleur-principale);
+    --bs-btn-hover-border-color: var(--couleur-principale);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--couleur-principale);
+    --bs-btn-active-border-color: var(--couleur-principale);
+    --bs-btn-active-color: #fff;
+    --bs-btn-focus-shadow-rgb: 245, 133, 63;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-secondary {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--couleur-secondaire);
+    --bs-btn-color: var(--couleur-secondaire);
+    --bs-btn-hover-bg: var(--couleur-secondaire);
+    --bs-btn-hover-border-color: var(--couleur-secondaire);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--couleur-secondaire);
+    --bs-btn-active-border-color: var(--couleur-secondaire);
+    --bs-btn-active-color: #fff;
+    --bs-btn-focus-shadow-rgb: 124, 54, 38;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--couleur-principale);
+    border: 1px solid var(--couleur-principale);
+    color: white;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--couleur-secondaire);
+    border-color: var(--couleur-secondaire);
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+}
+
+.btn-secondary {
+    background-color: var(--couleur-secondaire);
+    border: 1px solid var(--couleur-secondaire);
+    color: white;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--couleur-principale);
+    border-color: var(--couleur-principale);
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+}
+
+.btn-outline-primary {
+    border-color: var(--couleur-principale);
+    color: var(--couleur-principale);
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--couleur-principale);
+    border-color: var(--couleur-principale);
+    color: white;
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+}
+
+.btn-outline-secondary {
+    border-color: var(--couleur-secondaire);
+    color: var(--couleur-secondaire);
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--couleur-secondaire);
+    border-color: var(--couleur-secondaire);
+    color: white;
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border: 1px solid #dc3545;
+    color: white;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+}
+
+/* --- Formulaire --- */
+input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    margin-bottom: 1rem;
+}
+
+input:focus {
+    outline: none !important;
+    border-color: var(--couleur-principale) !important;
+    box-shadow: 0 0 0 4px rgba(245, 133, 63, 0.15) !important;
+}

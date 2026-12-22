@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Créer un compte</title>
+    <link rel="stylesheet" href="../asset/css/global.css">
+    <link rel="stylesheet" href="../asset/css/inscription.css">
+    <link rel="stylesheet" href="../asset/css/demo.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+    <main>
+        <!--* Formulaire d'inscription -->
+        <section class="signin" id="signin">
+<!--             <div class="container-fluid">
+                <div class="wrapper">
+                    <h1>Créer un compte</h1>
+                    <form onsubmit="register(event)">
+                        <input type="text" name="nom" placeholder="Nom" id="nom" required><br>
+                        <input type="text" name="prenom" placeholder="Prénom" id="prenom" required><br>
+                        <input type="text" name="pseudo" placeholder="Nom d'utilisateur" id="pseudo" required><br>
+                        <input type="email" name="email" placeholder="Email" id="email" required><br>
+                        <input type="password" name="mot_de_passe" placeholder="Mot de passe" id="mot_de_passe" required><br>
+                        <p id="erreur" style="color:red;"></p><br>
+                        <input type="submit" value="S'inscrire">
+                        <p class="text-center mt-3">
+                            Déjà un compte ?
+                            <a href="login.html">Se connecter</a>
+                        </p>
+                    </form>
+                </div>
+            </div> -->
+            <div class="wrapper">
+                <h1>Créer un compte</h1>
+
+                <form onsubmit="register(event)">
+                    <input type="text" name="nom" placeholder="Nom" id="nom" required>
+                    <input type="text" name="prenom" placeholder="Prénom" id="prenom" required>
+                    <input type="text" name="pseudo" placeholder="Nom d'utilisateur" id="pseudo" required>
+                    <input type="email" name="email" placeholder="Email" id="email" required>
+
+                <div class="password-container">
+                    <input type="password" name="mdp" id="mdp" placeholder="Votre mot de passe">
+                    <button type="button" id="togglePassword">Afficher</button>
+                </div>
+                    <p id="erreur" style="color:red;"></p>
+                    <input type="submit" class="btn btn-primary" value="S'inscrire">
+                    <p class="login-link">Déjà un compte ? <a href="login.html"> Se connecter</a></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+<div id="footer-placeholder"></div>
+<script src="../asset/js/demo-api.js"></script>
+<script src="../asset/js/config.js"></script>
+<script src="../asset/js/components.js"></script>
+<script src="../asset/js/register.js"></script>
+<script src="../asset/js/logout.js"></script>
+<script src="../asset/js/nav.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+<!--     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ -->    <title>Fiche recette — Flavoria</title>
+
+    <link rel="stylesheet" href="../asset/css/global.css">
+    <link rel="stylesheet" href="../asset/css/recipe.css">
+    <link rel="stylesheet" href="../asset/css/demo.css">
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<main>
+    <section class="recipe py-5" id="recipe">
+        <div class="container">
+
+            <!-- ── HERO : image de fond + titre + badges ─────────────────── -->
+            <div class="recipe-hero mb-4">
+                <!--
+                    L'image est positionnée en absolu pour couvrir tout le hero.
+                    recipe.js continue de faire : imgEl.src = '...' sans changement.
+                -->
+                <img id="recipe-image" src="" alt="" class="recipe-hero-img">
+
+                <!-- Dégradé sombre en bas + titre + badges -->
+                <div class="recipe-hero-overlay">
+                    <h1 id="recipe-title">Chargement...</h1>
+
+                    <div class="recipe-hero-badges">
+                        <!--
+                            Chaque span porte directement l'id ciblé par afficherSpan().
+                            Si la valeur est vide, afficherSpan() fait el.style.display='none'
+                            → le badge disparaît proprement.
+                        -->
+                        <span class="recipe-badge recipe-badge-orange" id="category"></span>
+                        <span class="recipe-badge recipe-badge-light"  id="prep-time"></span>
+                        <span class="recipe-badge recipe-badge-light"  id="difficulty"></span>
+                        <span class="recipe-badge recipe-badge-light"  id="cuisine-origin"></span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ── DESCRIPTION + AUTEUR + BOUTON FAVORIS ─────────────────── -->
+            <div class="recipe-top-row mb-5">
+
+                <div class="recipe-top-left">
+                    <p id="recipe-description" class="recipe-description"></p>
+                    <p id="author" class="recipe-author mt-2"></p>
+                </div>
+
+                <div class="recipe-top-right">
+                    <button
+                        type="button"
+                        id="favorite-btn"
+                        class="btn btn-outline-danger btn-fav"
+                        data-recipe-id=""
+                    >
+                        ♡ Ajouter aux favoris
+                    </button>
+                    <p id="favorite-feedback" class="fav-feedback mt-1"></p>
+                </div>
+
+            </div>
+
+
+            <!-- ── DEUX COLONNES : ingrédients | étapes ──────────────────── -->
+            <div class="recipe-two-col">
+
+                <!-- ── Colonne gauche : ingrédients ── -->
+                <div class="recipe-col">
+
+                    <h2 class="recipe-col-title">Ingrédients</h2>
+
+                    <!-- Widget portions (ids inchangés pour recipe.js) -->
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="fw-semibold small">Portions :</span>
+                        <div class="input-group" style="width: auto;">
+                            <button type="button" class="btn btn-outline-primary" id="portions-moins">−</button>
+                            <span
+                                class="form-control form-control-sm text-center fw-bold"
+                                id="portions-actuel"
+                                style="min-width:48px; max-width:48px; pointer-events:none; border-left:0; border-right:0;"
+                            >4</span>
+                            <button type="button" class="btn btn-outline-primary" id="portions-plus">+</button>
+                        </div>
+                        <span class="text-muted small" id="portions-label">recette de base</span>
+                    </div>
+
+                    <!-- Liste ingrédients (remplie par recipe.js) -->
+                    <ul id="ingredients-list" class="recipe-ing-list"></ul>
+
+                </div><!-- /col ingrédients -->
+
+
+                <!-- ── Colonne droite : étapes ── -->
+                <div class="recipe-col">
+
+                    <h2 class="recipe-col-title">Étapes de préparation</h2>
+
+                    <!--
+                        recipe.js génère des <li>description <em>(15 min)</em></li>
+                        Le CSS transforme la <ol> en liste avec cercles numérotés.
+                    -->
+                    <ol id="steps-list" class="recipe-steps-list"></ol>
+
+                </div><!-- /col étapes -->
+
+            </div><!-- /recipe-two-col -->
+
+
+            <!-- ── VALEURS NUTRITIONNELLES (pleine largeur, sous les colonnes) -->
+            <!-- Masqué par défaut — recipe.js l'affiche si les données sont disponibles -->
+            <div id="nutrition-block" class="card mt-5" style="display:none;">
+                <div class="card-header fw-semibold">
+                    Valeurs nutritionnelles
+                    <span class="fw-normal small" id="nutrition-label">pour 4 personnes</span>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-sm mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nutriment</th>
+                                <th class="text-end">Total recette</th>
+                                <th class="text-end">Par personne</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Énergie</td>
+                                <td class="text-end" id="nut-kcal-total">—</td>
+                                <td class="text-end" id="nut-kcal-portion">—</td>
+                            </tr>
+                            <tr>
+                                <td>Matières grasses</td>
+                                <td class="text-end" id="nut-mg-total">—</td>
+                                <td class="text-end" id="nut-mg-portion">—</td>
+                            </tr>
+                            <tr>
+                                <td>Glucides</td>
+                                <td class="text-end" id="nut-gluc-total">—</td>
+                                <td class="text-end" id="nut-gluc-portion">—</td>
+                            </tr>
+                            <tr>
+                                <td>Fibres</td>
+                                <td class="text-end" id="nut-fibres-total">—</td>
+                                <td class="text-end" id="nut-fibres-portion">—</td>
+                            </tr>
+                            <tr>
+                                <td>Protéines</td>
+                                <td class="text-end" id="nut-prot-total">—</td>
+                                <td class="text-end" id="nut-prot-portion">—</td>
+                            </tr>
+                            <tr>
+                                <td>Sel</td>
+                                <td class="text-end" id="nut-sel-total">—</td>
+                                <td class="text-end" id="nut-sel-portion">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer text-muted small">
+                    * Valeurs calculées en grammes pour les ingrédients en g/kg/ml uniquement.
+                    Les ingrédients en unités (c. à soupe, pincée…) ne sont pas comptabilisés.
+                </div>
+            </div>
+
+        </div><!-- /container -->
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<!-- Modale : connexion requise pour les favoris -->
+<div class="modal fade" id="modal-connexion" tabindex="-1" aria-labelledby="modal-connexion-titre" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title" id="modal-connexion-titre">Connexion requise</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="text-muted">Pour ajouter cette recette à vos favoris, vous devez être connecté à votre compte.</p>
+            </div>
+
+            <div class="modal-footer border-0 pt-0 gap-2">
+                <a href="login.html" class="btn btn-primary">Se connecter</a>
+                <a href="register.html" class="btn btn-outline-primary">S'inscrire</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS (nécessaire pour la modale) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Scripts — ordre important : config.js en premier -->
+<script src="../asset/js/demo-api.js"></script>
+<script src="../asset/js/config.js"></script>
+<script src="../asset/js/components.js"></script>
+<script src="../asset/js/recipe.js"></script>
+<script src="../asset/js/script.js"></script>
+<script src="../asset/js/logout.js"></script>
+<script src="../asset/js/login.js"></script>
+<script src="../asset/js/nav.js"></script>
+</body>
+</html>
+

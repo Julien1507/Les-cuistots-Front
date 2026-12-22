@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavoria — Accueil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../asset/css/global.css">
+    <link rel="stylesheet" href="../asset/css/index.css">
+    
+    <link rel="stylesheet" href="../asset/css/demo.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div id="header-placeholder"></div>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <span id="message-bienvenue"></span>
+            <h1>Cuisinez avec<br>passion & simplicité</h1>
+            <p>Des recettes du monde entier, des conseils de cuisine et une communauté de passionnés — tout ce qu'il vous faut pour régaler vos proches.</p>
+            <a href="recipe_list.html" class="btn btn-primary btn-hero">Découvrir les recettes</a>
+        </div>
+    </section>
+
+    <!-- DERNIÈRES RECETTES -->
+    <section class="section-recettes" id="cta">
+        <div class="container">
+            <div class="section-titre">
+                <h2>Dernières recettes ajoutées</h2>
+                <a href="recipe_list.html" class="voir-tout">Voir tout →</a>
+            </div>
+            <div class="grille" id="grille-recettes">
+                <!-- Rempli dynamiquement par index.js -->
+                <p class="text-muted">Chargement des recettes...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section class="section-about" id="about">
+        <div class="container">
+            <h2>À propos de Flavoria</h2>
+            <p>Notre plateforme a été créée pour aider chacun à trouver des recettes saines et équilibrées, avec des informations nutritionnelles détaillées. Manger sainement ne doit pas être compliqué — nous rendons ça simple et délicieux.</p>
+        </div>
+    </section>
+
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../asset/js/demo-api.js"></script>
+<script src="../asset/js/config.js"></script>
+<script src="../asset/js/favoris.js"></script>
+<script src="../asset/js/components.js"></script>
+<script src="../asset/js/index.js"></script>
+<script src="../asset/js/logout.js"></script>
+<script src="../asset/js/login.js"></script>
+<script src="../asset/js/nav.js"></script>
+</body>
+</html>
+
+
+

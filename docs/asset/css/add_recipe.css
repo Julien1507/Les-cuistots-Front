@@ -1,0 +1,177 @@
+/* ===== add_recipe.css ===== */
+
+#add-recipe .wrapper {
+    margin: 0;
+}
+
+/* Carte de section */
+.recipe-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Titre de section */
+.recipe-card .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #6c757d;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Zone d'upload image */
+.img-upload-zone {
+    width: 100%;
+    min-height: 130px;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #adb5bd;
+    font-size: 14px;
+    cursor: pointer;
+    background: #f8f9fa;
+    transition: border-color .2s;
+    position: relative;
+}
+
+.img-upload-zone:hover {
+    border-color: #adb5bd;
+}
+
+/* Masquer l'input file natif, la zone entière est cliquable */
+.img-upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* boutons - & + */
+/* Annule le padding géant et le margin du global sur cet input précis */
+#nb_personnes {
+    padding: 0.375rem 0.75rem;
+    margin-bottom: 0;
+    border-radius: 0 !important;
+    width: auto;
+}
+
+/* Rétablit les border-radius Bootstrap aux extrémités */
+#btn-moins-pers {
+    border-radius: 8px 0 0 8px !important;
+}
+#btn-plus-pers {
+    border-radius: 0 8px 8px 0 !important;
+}
+
+/* Supprime les flèches des inputs type="number" */
+#nb_personnes::-webkit-outer-spin-button,
+#nb_personnes::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+#nb_personnes {
+    -moz-appearance: textfield; /* Firefox */
+}
+
+/* Boutons de difficulté */
+.diff-group {
+    display: flex;
+    gap: 8px;
+}
+
+.diff-btn {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-clair);
+    font-size: 13px;
+    color: var(--texte-sombre);
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s ease;
+}
+
+.diff-btn:hover {
+    border-color: var(--couleur-principale);
+    transition: all .15s ease;
+}
+
+.diff-btn.active {
+    border-color: var(--couleur-principale);
+    background: var(--couleur-principale);
+    color: white;
+    font-weight: 500;
+}
+
+/* Ligne ingrédient */
+.ingredient-row {
+    display: grid;
+    grid-template-columns: 1fr 90px 80px 38px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.ingredient-row-header {
+    font-size: 12px;
+    color: var(--texte-clair);
+    margin-bottom: 4px;
+}
+
+/* Ligne étape */
+.etape-row {
+    display: grid;
+    grid-template-columns: 32px 1fr 38px;
+    gap: 8px;
+    align-items: start;
+    margin-bottom: 10px;
+}
+
+.etape-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--bg-clair);
+    border: 1px solid var(--couleur-principale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texte-sombre);
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+/* Aperçu image */
+.img-preview-thumb {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.img-upload-zone:has(img) {
+    padding: 0;
+    border-style: solid;
+    overflow: hidden;
+    flex-direction: column;
+    gap: 0;
+}
+
+.img-upload-zone:has(img) .btn {
+    margin: 8px;
+}

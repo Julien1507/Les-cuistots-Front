@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier la recette</title>
+    <link rel="stylesheet" href="../asset/css/global.css">
+    <link rel="stylesheet" href="../asset/css/demo.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main>
+    <section id="edit-recipe">
+        <div class="container-fluid">
+            <div class="wrapper">
+                <h1>Modifier la recette</h1>
+                <form enctype="multipart/form-data">
+
+                    <!-- Champ caché : id de la recette -->
+                    <input type="hidden" id="id_recette" name="id_recette">
+
+                    <!-- Image -->
+                    <div class="mb-3">
+                        <label class="form-label">Image actuelle</label>
+                        <div id="image-preview-container" class="mb-2">
+                            <img id="image-preview" src="" alt="Image actuelle" class="img-fluid rounded" style="max-height: 200px; display: none;">
+                        </div>
+                        <label for="image" class="form-label">Changer l'image (optionnel)</label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                    </div>
+
+                    <!-- Titre -->
+                    <div class="mb-3">
+                        <label for="titre" class="form-label">Titre de la recette</label>
+                        <input type="text" class="form-control" id="titre" name="titre" required>
+                    </div>
+
+                    <!-- Cuisine -->
+                    <div class="mb-3">
+                        <label for="id_cuisine" class="form-label">Cuisine</label>
+                        <select class="form-control" id="id_cuisine" name="id_cuisine" required>
+                            <option value="">-- Choisir --</option>
+                        </select>
+                    </div>
+
+                    <!-- Catégorie -->
+                    <div class="mb-3">
+                        <label for="id_categorie" class="form-label">Catégorie</label>
+                        <select class="form-control" id="id_categorie" name="id_categorie" required>
+                            <option value="">-- Choisir --</option>
+                        </select>
+                    </div>
+
+                    <!-- Difficulté -->
+                    <div class="mb-3">
+                        <label for="difficulte" class="form-label">Difficulté</label>
+                        <select class="form-control" id="difficulte" name="difficulte" required>
+                            <option value="facile">Facile</option>
+                            <option value="moyen">Moyen</option>
+                            <option value="difficile">Difficile</option>
+                        </select>
+                    </div>
+
+                    <!-- Temps de réalisation -->
+                    <div class="mb-3">
+                        <label for="temps_realisation_min" class="form-label">Temps de réalisation (minutes)</label>
+                        <input type="number" class="form-control" id="temps_realisation_min" name="temps_realisation_min" min="1" required>
+                    </div>
+                    <!-- Nombre de personnes -->
+                    <div class="mb-3">
+                        <label for="nb_personnes" class="form-label">Nombre de personnes</label>
+                        <div class="input-group" style="max-width: 180px;">
+                            <button type="button" class="btn btn-outline-secondary" id="btn-moins-pers">−</button>
+                                    <input type="number" class="form-control text-center" id="nb_personnes" name="nb_personnes" min="1" max="99" value="4" style="max-width: 70px;">
+                            <button type="button" class="btn btn-outline-secondary" id="btn-plus-pers">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Ingrédients -->
+                    <div class="mb-3">
+                        <h2>Ingrédients</h2>
+                        <div id="ingredients-container"></div>
+                        <div class="d-flex gap-2 mt-2">
+                            <button type="button" id="addIngredient" class="btn btn-secondary">+ Ajouter un ingrédient</button>
+                            <button type="button" id="openModalIngredientPerso" class="btn btn-outline-primary" 
+                                    style="display:none;"
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#modalIngredientPerso">
+                                + Créer un ingrédient personnalisé
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Étapes -->
+                    <div class="mb-3">
+                        <h2>Étapes de préparation</h2>
+                        <div id="etapes-container"></div>
+                        <button type="button" id="addEtape" class="btn btn-secondary mt-2">+ Ajouter une étape</button>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+                    <a id="cancel-link" href="#" class="btn btn-outline-secondary ms-2">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="../asset/js/demo-api.js"></script>
+<script src="../asset/js/config.js"></script>
+<script src="../asset/js/components.js"></script>
+<script src="../asset/js/edit_recipe.js"></script>
+<script src="../asset/js/authentification.js"></script>
+<script src="../asset/js/logout.js"></script>
+<script src="../asset/js/login.js"></script>
+<script src="../asset/js/nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Modal création ingrédient personnalisé -->
+<div class="modal fade" id="modalIngredientPerso" tabindex="-1" aria-labelledby="modalIngredientPersoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalIngredientPersoLabel">Créer un ingrédient personnalisé</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Nom <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="perso-nom" placeholder="Ex : Sauce maison">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Unité par défaut</label>
+                    <select class="form-select" id="perso-unite">
+                        <option value="">-- Choisir --</option>
+                        <option value="g">Grammes (g)</option>
+                        <option value="kg">Kilogrammes (kg)</option>
+                        <option value="ml">Millilitres (ml)</option>
+                        <option value="cl">Centilitres (cl)</option>
+                        <option value="l">Litres (l)</option>
+                        <option value="c. à soupe">Cuillère à soupe</option>
+                        <option value="c. à café">Cuillère à café</option>
+                        <option value="pincée">Pincée</option>
+                        <option value="unité">Unité</option>
+                        <option value="tranche">Tranche</option>
+                        <option value="feuille">Feuille</option>
+                        <option value="branche">Branche</option>
+                    </select>
+                </div>
+                <p class="text-muted small mb-2">Valeurs nutritionnelles pour 100g (optionnel)</p>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label small">Calories (kcal)</label>
+                        <input type="number" class="form-control form-control-sm" id="perso-kcal" min="0" step="0.01">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small">Matières grasses (g)</label>
+                        <input type="number" class="form-control form-control-sm" id="perso-mg" min="0" step="0.01">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small">Glucides (g)</label>
+                        <input type="number" class="form-control form-control-sm" id="perso-glucides" min="0" step="0.01">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small">Fibres (g)</label>
+                        <input type="number" class="form-control form-control-sm" id="perso-fibres" min="0" step="0.01">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small">Protéines (g)</label>
+                        <input type="number" class="form-control form-control-sm" id="perso-proteines" min="0" step="0.01">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small">Sel (g)</label>
+                        <input type="number" class="form-control form-control-sm" id="perso-sel" min="0" step="0.01">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small">Sodium (g)</label>
+                        <input type="number" class="form-control form-control-sm" id="perso-sodium" min="0" step="0.01">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" id="saveIngredientPerso">Créer l'ingrédient</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

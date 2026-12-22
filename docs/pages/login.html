@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Login</title>
+    <link rel="stylesheet" href="../asset/css/global.css">
+    <link rel="stylesheet" href="../asset/css/login.css">    
+    <link rel="stylesheet" href="../asset/css/demo.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+    <main>
+        <section class="login" id="login">
+    <div class="wrapper">
+        <h1>Me connecter</h1>
+
+    <form onsubmit="event.preventDefault(); login();">
+        <div>
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" placeholder="Votre email" required>
+        </div>
+        
+        <label for="mdp">Mot de passe</label>
+        <div class="password-container">
+            <input type="password" name="mdp" id="mdp" placeholder="Votre mot de passe" required>
+            <button type="button" id="togglePassword">Afficher</button>
+        </div>
+        <p id="resultat" class="text-danger mt-2"></p>
+        <input type="submit" class="btn btn-primary" value="Me connecter">
+    </form>
+</section>
+    </main>
+
+<div id="footer-placeholder"></div>
+<script src="../asset/js/demo-api.js"></script>
+<script src="../asset/js/config.js"></script>
+<script src="../asset/js/components.js"></script>
+<script src="../asset/js/logout.js"></script>
+<script src="../asset/js/login.js"></script>
+<script src="../asset/js/nav.js"></script>
+
+</body>
+</html>
+
