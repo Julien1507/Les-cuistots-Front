@@ -22,7 +22,7 @@
 
   window.fetch = function (resource, options) {
     const url = typeof resource === 'string' ? resource : resource.url;
-    if (!url || !url.includes('/Lescuistots-Backend/api/')) return originalFetch(resource, options);
+    if (!url || !url.includes('/demo-api/')) return originalFetch(resource, options);
 
     const endpoint = new URL(url, window.location.href);
     const name = endpoint.pathname.split('/').pop();
